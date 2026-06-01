@@ -1,0 +1,313 @@
+/* ===============================================
+   左侧计划面板 - Plan Panel Styles
+   =============================================== */
+
+.plan-panel {
+    width: 400px;
+    background: var(--bg-color-component);
+    border-right: var(--border-width-base) solid var(--border-color-light);
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 计划头部 */
+.plan-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+}
+
+.plan-title {
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.plan-overview {
+    font-size: var(--font-size-base);
+    color: var(--text-color-light);
+    line-height: var(--line-height-base);
+    background: var(--border-color-light);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+    position: relative;
+    padding-right: calc(var(--spacing-md) + 20px); /* 为箭头留出空间 */
+}
+
+.plan-overview:hover {
+    background: var(--border-color-base);
+}
+
+.plan-overview::after {
+    content: "▼";
+    position: absolute;
+    right: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--font-size-small);
+    color: var(--text-color-light);
+    transition: transform 0.3s ease;
+    line-height: 1;
+}
+
+.plan-overview.collapsed::after {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.plan-overview-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    opacity: 0;
+    padding-right: 20px; /* 为箭头留出空间，避免重叠 */
+    margin-top: var(--spacing-xs); /* 添加一点顶部间距 */
+}
+
+.plan-overview:not(.collapsed) .plan-overview-content {
+    max-height: 200px;
+    opacity: 1;
+}
+
+.plan-overview-placeholder {
+    display: block;
+    color: var(--text-color-extra-light);
+    font-style: italic;
+    padding-right: 20px; /* 占位符也需要避开箭头 */
+}
+
+.plan-overview:not(.collapsed) .plan-overview-placeholder {
+    display: none;
+}
+
+/* 进度条 */
+.progress-bar {
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-medium);
+    height: 6px;
+    margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-color-dark));
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: var(--border-radius-medium);
+}
+
+.progress-text {
+    font-size: var(--font-size-small);
+    color: var(--text-color-light);
+    text-align: right;
+    margin-bottom: var(--spacing-xs);
+    font-weight: var(--font-weight-normal);
+}
+
+/* 步骤列表 */
+.steps-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 3px;
+}
+
+/* 步骤项 */
+.step-item {
+    background: var(--bg-color-component);
+    border: var(--border-width-base) solid var(--border-color-light);
+    border-radius: var(--border-radius-medium);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    transition: var(--transition-base);
+    border-left: 4px solid var(--border-color-base);
+    position: relative;
+}
+
+.step-item:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--box-shadow-small);
+    border-color: var(--border-color-dark);
+}
+
+/* 步骤状态 */
+.step-item.pending {
+    border-left-color: var(--border-color-base);
+    background: var(--border-color-light);
+}
+
+.step-item.running {
+    border-left-color: var(--accent-color);
+    background: rgba(245, 165, 0, 0.1);
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 0 3px rgba(245, 165, 0, 0.1);
+}
+
+.step-item.completed {
+    border-left-color: var(--color-success);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.step-item.error {
+    border-left-color: var(--primary-color);
+    background: rgba(235, 20, 0, 0.1);
+}
+
+.step-item.active {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(235, 20, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* 步骤头部 */
+.step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.step-number {
+    background: var(--border-color-dark);
+    color: var(--text-color-on-primary);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-small);
+    margin-right: var(--spacing-md);
+    font-weight: var(--font-weight-bold);
+    flex-shrink: 0;
+}
+
+.step-item.running .step-number {
+    background: var(--accent-color);
+    animation: bounce 1s infinite;
+}
+
+.step-item.completed .step-number {
+    background: var(--color-success);
+}
+
+.step-item.error .step-number {
+    background: var(--primary-color);
+}
+
+.step-title {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+    flex-grow: 1;
+    font-size: var(--font-size-base);
+}
+
+.step-status {
+    font-size: 11px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 12px;
+    color: var(--text-color-on-primary);
+    background: var(--border-color-dark);
+    font-weight: var(--font-weight-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.step-item.running .step-status {
+    background: var(--accent-color);
+}
+
+.step-item.completed .step-status {
+    background: var(--color-success);
+}
+
+.step-item.error .step-status {
+    background: var(--primary-color);
+}
+
+.step-description {
+    font-size: 13px;
+    color: var(--text-color-light);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-sm);
+}
+
+.step-queries {
+    font-size: var(--font-size-small);
+    color: var(--text-color-extra-light);
+}
+
+/* 检查要点列表样式 */
+.audit-directions-list {
+    margin-top: var(--spacing-xs);
+    margin-left: var(--spacing-sm);
+    line-height: 1.4;
+    font-size: 11px;
+    color: var(--text-color-light);
+}
+
+.audit-directions-list br {
+    margin-bottom: 2px;
+}
+
+.step-item:hover .audit-directions-list {
+    color: var(--text-color-base);
+}
+
+/* 空状态样式 */
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.empty-state-content {
+    text-align: center;
+    max-width: 300px;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.6;
+}
+
+.empty-state-title {
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.empty-state-description {
+    font-size: var(--font-size-base);
+    color: var(--text-color-light);
+    line-height: 1.5;
+    background: var(--border-color-light);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    border: 1px dashed var(--border-color-base);
+}
+
+/* 状态指示器增强样式 */
+.status-dot.ready {
+    background-color: var(--color-success);
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+.status-dot.warning {
+    background-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(245, 165, 0, 0.2);
+}

@@ -1,0 +1,277 @@
+/* ===============================================
+   响应式设计 - Responsive Styles
+   =============================================== */
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .plan-panel {
+        width: 350px;
+        padding: var(--spacing-md);
+    }
+    
+    .execution-title {
+        font-size: var(--font-size-h4);
+    }
+    
+    .execution-content {
+        padding: var(--spacing-md);
+    }
+}
+
+/* 移动设备 */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: 100vh;
+    }
+    
+    .plan-panel {
+        width: 100%;
+        height: 300px;
+        border-right: none;
+        border-bottom: var(--border-width-base) solid var(--border-color-light);
+        padding: var(--spacing-md);
+    }
+    
+    .plan-title {
+        font-size: var(--font-size-h5);
+    }
+    
+    .plan-overview {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-small);
+        margin-bottom: var(--spacing-sm);
+        padding-right: calc(var(--spacing-sm) + 16px); /* 为箭头留出空间 */
+    }
+    
+    .plan-overview::after {
+        right: var(--spacing-xs);
+        /* 保持垂直居中，只调整字体大小 */
+        font-size: 11px;
+    }
+    
+    .plan-overview-content,
+    .plan-overview-placeholder {
+        padding-right: 18px; /* 平板设备的内容避让空间 */
+    }
+    
+    .plan-overview:not(.collapsed) .plan-overview-content {
+        max-height: 120px;
+        padding-right: 16px; /* 小屏设备的箭头避让空间 */
+    }
+    
+    .progress-text {
+        font-size: 11px;
+    }
+    
+    .step-item {
+        padding: var(--spacing-sm);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .step-number {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        margin-right: var(--spacing-xs);
+    }
+    
+    .step-title {
+        font-size: var(--font-size-small);
+    }
+    
+    .step-status {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+    
+    .step-description {
+        font-size: 11px;
+    }
+    
+    .execution-title {
+        font-size: var(--font-size-h5);
+    }
+    
+    .execution-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .controls {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--font-size-small);
+        justify-content: center;
+    }
+    
+    .status-indicator {
+        padding: var(--spacing-sm) var(--spacing-sm);
+        font-size: var(--font-size-small);
+        justify-content: center;
+    }
+}
+
+/* 小屏手机 */
+@media (max-width: 480px) {
+    .plan-panel {
+        height: 250px;
+        padding: var(--spacing-sm);
+    }
+    
+    .plan-title {
+        font-size: var(--font-size-large);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .plan-overview {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-small);
+        margin-bottom: var(--spacing-sm);
+        padding-right: calc(var(--spacing-sm) + 16px); /* 为箭头留出空间 */
+    }
+    
+    .plan-overview::after {
+        right: var(--spacing-xs);
+        /* 保持垂直居中，只调整字体大小 */
+        font-size: 11px;
+    }
+    
+    .plan-overview-content,
+    .plan-overview-placeholder {
+        padding-right: 16px; /* 小屏设备的内容避让空间 */
+    }
+    
+    .plan-overview:not(.collapsed) .plan-overview-content {
+        max-height: 120px;
+        padding-right: 16px; /* 小屏设备的箭头避让空间 */
+    }
+    
+    .progress-text {
+        font-size: 11px;
+    }
+    
+    .step-item {
+        padding: var(--spacing-sm);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .step-number {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        margin-right: var(--spacing-xs);
+    }
+    
+    .step-title {
+        font-size: var(--font-size-small);
+    }
+    
+    .step-status {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+    
+    .step-description {
+        font-size: 11px;
+    }
+    
+    .execution-title {
+        font-size: var(--font-size-h5);
+    }
+    
+    .execution-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .controls {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--font-size-small);
+        justify-content: center;
+    }
+    
+    .status-indicator {
+        padding: var(--spacing-sm) var(--spacing-sm);
+        font-size: var(--font-size-small);
+        justify-content: center;
+    }
+}
+
+/* 超宽屏 */
+@media (min-width: 1400px) {
+    .plan-panel {
+        width: 450px;
+        padding: var(--spacing-xxl);
+    }
+    
+    .execution-content {
+        padding: var(--spacing-xxl);
+    }
+    
+    .controls {
+        padding: var(--spacing-lg) var(--spacing-xxl);
+    }
+}
+
+/* 高度适配 */
+@media (max-height: 600px) {
+    .plan-header {
+        margin-bottom: var(--spacing-md);
+        padding-bottom: var(--spacing-md);
+    }
+    
+    .plan-overview {
+        padding: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .step-item {
+        padding: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .execution-header {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .execution-content {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .controls {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .execution-header {
+        background: var(--bg-color-body) !important;
+        color: var(--text-color-base) !important;
+    }
+    
+    .controls {
+        display: none;
+    }
+    
+    .btn {
+        display: none;
+    }
+}

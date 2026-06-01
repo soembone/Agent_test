@@ -1,0 +1,377 @@
+/* AI 消息中 Markdown 渲染样式 */
+.ai-message {
+    background-color: transparent !important; 
+    color: var(--text-color-base);
+    align-self: flex-start;
+    display: block; 
+    width: 100%; 
+    max-width: 100%; 
+    box-shadow: none !important; 
+    line-height: 2; 
+}
+
+
+/* 标题样式优化 */
+.ai-message h1,
+.ai-message h2,
+.ai-message h3,
+.ai-message h4,
+.ai-message h5,
+.ai-message h6 {
+    margin: 1.5em 0 0.8em 0;
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    position: relative;
+}
+
+.ai-message h1:first-child,
+.ai-message h2:first-child,
+.ai-message h3:first-child,
+.ai-message h4:first-child,
+.ai-message h5:first-child,
+.ai-message h6:first-child {
+    margin-top: 0.5em;
+}
+
+.ai-message h1 { 
+    font-size: 1.8em; 
+    border-bottom: 2px solid var(--border-color-base);
+    padding-bottom: 0.3em;
+    margin-bottom: 1em;
+}
+
+.ai-message h2 { 
+    font-size: 1.5em; 
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 0.2em;
+    margin-bottom: 0.8em;
+}
+
+.ai-message h3 { 
+    font-size: 1.3em; 
+    color: var(--primary-color-dark);
+}
+
+.ai-message h4 { 
+    font-size: 1.15em; 
+    color: var(--primary-color-dark);
+}
+
+.ai-message h5 { 
+    font-size: 1.05em; 
+}
+
+.ai-message h6 { 
+    font-size: 1em; 
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+/* 段落和文本块样式 */
+.ai-message p {
+    margin: 0.8em 0;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.ai-message p:first-child {
+    margin-top: 0;
+}
+
+.ai-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* 列表样式优化 */
+.ai-message ul,
+.ai-message ol {
+    margin: 1em 0;
+    padding-left: 2em;
+    line-height: 1.6;
+}
+
+.ai-message ul {
+    list-style-type: disc;
+}
+
+.ai-message ol {
+    list-style-type: decimal;
+}
+
+.ai-message li {
+    margin: 0.3em 0;
+    padding-left: 0.2em;
+}
+
+.ai-message li p {
+    margin: 0.3em 0;
+}
+
+.ai-message ul ul,
+.ai-message ol ol,
+.ai-message ul ol,
+.ai-message ol ul {
+    margin: 0.3em 0;
+}
+
+.ai-message ul ul {
+    list-style-type: circle;
+}
+
+.ai-message ul ul ul {
+    list-style-type: square;
+}
+
+/* 引用块样式 */
+.ai-message blockquote {
+    margin: 1.2em 0;
+    padding: 1em 1.2em;
+    border-left: 4px solid var(--primary-color);
+    background-color: rgba(235, 20, 0, 0.05);
+    border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0;
+    font-style: italic;
+    color: var(--text-color-light);
+}
+
+.ai-message blockquote p {
+    margin: 0.5em 0;
+}
+
+.ai-message blockquote p:first-child {
+    margin-top: 0;
+}
+
+.ai-message blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* 代码样式优化 */
+.ai-message code {
+    background-color: rgba(235, 20, 0, 0.08);
+    color: var(--primary-color-dark);
+    padding: 3px 6px;
+    border-radius: var(--border-radius-small);
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 0.88em;
+    border: 1px solid rgba(235, 20, 0, 0.15);
+    font-weight: 500;
+}
+
+.ai-message pre {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    padding: 1.2em;
+    margin: 1.2em 0;
+    overflow-x: auto;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    line-height: 1.5;
+}
+
+.ai-message pre::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-color-dark));
+    border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+}
+
+.ai-message pre code {
+    background-color: transparent;
+    color: #333;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 0.9em;
+    line-height: 1.6;
+    display: block;
+    white-space: pre;
+    word-wrap: normal;
+    font-weight: normal;
+}
+
+/* 表格样式优化 */
+.ai-message table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    background-color: var(--bg-color-component);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ai-message table th,
+.ai-message table td {
+    border: 1px solid var(--border-color-light);
+    padding: 0.8em 1em;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ai-message table th {
+    background-color: rgba(235, 20, 0, 0.08);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color-dark);
+    border-bottom: 2px solid var(--border-color-base);
+}
+
+.ai-message table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.ai-message table tr:hover {
+    background-color: rgba(235, 20, 0, 0.03);
+}
+
+/* 确保在各种容器中的表格都能正确显示 */
+.ai-message .text-content-block table,
+.ai-message .message-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    background-color: var(--bg-color-component);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ai-message .text-content-block table th,
+.ai-message .text-content-block table td,
+.ai-message .message-content table th,
+.ai-message .message-content table td {
+    border: 1px solid var(--border-color-light);
+    padding: 0.8em 1em;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ai-message .text-content-block table th,
+.ai-message .message-content table th {
+    background-color: rgba(235, 20, 0, 0.08);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color-dark);
+    border-bottom: 2px solid var(--border-color-base);
+}
+
+.ai-message .text-content-block table tr:nth-child(even),
+.ai-message .message-content table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.ai-message .text-content-block table tr:hover,
+.ai-message .message-content table tr:hover {
+    background-color: rgba(235, 20, 0, 0.03);
+}
+
+/* 强调和斜体样式 */
+.ai-message strong {
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color-dark);
+}
+
+.ai-message em {
+    font-style: italic;
+    color: var(--text-color-light);
+}
+
+.ai-message strong em,
+.ai-message em strong {
+    color: var(--primary-color-dark);
+    font-weight: var(--font-weight-bold);
+}
+
+/* 链接样式 */
+.ai-message a {
+    color: var(--primary-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: var(--transition-base);
+}
+
+.ai-message a:hover {
+    color: var(--primary-color-dark);
+    border-bottom-color: var(--primary-color);
+}
+
+/* 分隔线样式 */
+.ai-message hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color-base), transparent);
+    margin: 2em 0;
+}
+
+/* 删除线样式 */
+.ai-message del {
+    text-decoration: line-through;
+    color: var(--text-color-light);
+    opacity: 0.7;
+}
+
+/* 键盘按键样式 */
+.ai-message kbd {
+    background-color: #f7f7f7;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2), 0 0 0 2px #fff inset;
+    color: #333;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 0.85em;
+    font-weight: bold;
+    line-height: 1;
+    padding: 2px 4px;
+    white-space: nowrap;
+}
+
+/* 标记高亮样式 */
+.ai-message mark {
+    background-color: rgba(255, 235, 59, 0.3);
+    padding: 1px 2px;
+    border-radius: 2px;
+}
+
+/* 文本内容块样式 */
+.ai-message .text-content-block {
+    margin: 0.5em 0;
+}
+
+.ai-message .text-content-block:first-child {
+    margin-top: 0;
+}
+
+.ai-message .text-content-block:last-child {
+    margin-bottom: 0;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .ai-message {
+        font-size: 0.95em;
+    }
+    
+    .ai-message h1 { font-size: 1.6em; }
+    .ai-message h2 { font-size: 1.4em; }
+    .ai-message h3 { font-size: 1.25em; }
+    
+    .ai-message pre {
+        padding: 1em;
+        font-size: 0.85em;
+    }
+    
+    .ai-message table {
+        font-size: 0.9em;
+    }
+    
+    .ai-message table th,
+    .ai-message table td {
+        padding: 0.6em 0.8em;
+    }
+}

@@ -1,0 +1,39 @@
+/* 页面加载进度条样式 */
+.page-loading-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: rgba(235, 20, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.3s ease;
+    overflow: hidden;
+}
+
+.page-loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,
+            red 0%,
+            rgb(174, 11, 11) 50%,
+            red 100%);
+    background-size: 200% 100%;
+    animation: loading-bar-shimmer 1.5s infinite;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgba(235, 20, 0, 0.3);
+    z-index: 900;
+}
+
+@keyframes loading-bar-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}

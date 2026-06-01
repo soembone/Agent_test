@@ -1,0 +1,1030 @@
+/* 全局样式 */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif; /* 设置默认字体 */
+    height: 100%;
+    overflow: hidden; /* 防止滚动条 */
+    background-color: var(--bg-color-body); 
+}
+
+.container {
+    display: flex;
+    height: 100vh; /* 占满整个视口高度 */
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    background-color: #2c3e50; /* 更新为较深的辅色调 */
+    padding: 0; 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border-right: var(--border-width-base) solid #222b36; /* 调整边框颜色以匹配新的背景色 */
+    flex-shrink: 0;
+    position: relative;
+    /* 过渡动画效果：宽度、最小宽度、最大宽度、内边距 */
+    transition: width 0.3s ease, min-width 0.3s ease, max-width 0.3s ease, padding 0.3s ease;
+}
+
+.sidebar.collapsed {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+}
+
+/* 侧边栏头部区域 */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+    height: 50px; /* 固定高度 */
+    box-sizing: border-box;
+    position: relative;
+}
+
+.sidebar.collapsed .sidebar-header {
+    padding: var(--spacing-sm);
+    justify-content: center;
+}
+
+.sidebar-toggle {
+    position: static; /* 改为静态定位 */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius-small);
+    padding: 6px;
+    cursor: pointer;
+    transition: var(--transition-base);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.15); /* 调整hover效果以适应深色背景 */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-toggle img {
+    width: 16px;
+    height: 16px;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 var(--spacing-lg) var(--spacing-lg) var(--spacing-lg); 
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    gap: var(--spacing-md); 
+    flex-grow: 1;
+}
+
+.sidebar.collapsed .sidebar-content {
+    opacity: 0;
+    pointer-events: none;
+    padding: 0 var(--spacing-sm) var(--spacing-sm) var(--spacing-sm);
+}
+
+.sidebar h4 {
+    margin-top: 0;
+    font-size: var(--font-size-h4);
+    color: var(--text-color-on-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0; 
+    flex-shrink: 0; /* 防止标题被压缩 */
+}
+
+/* 新建对话按钮区域 */
+.sidebar-new-chat-section {
+    padding: var(--spacing-md) var(--spacing-lg);
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed .sidebar-new-chat-section {
+    padding: var(--spacing-md) var(--spacing-sm);
+}
+
+/* 新建对话按钮 */
+#new-chat-button { 
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color-on-primary);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: calc(var(--spacing-sm) + 4px) var(--spacing-md); 
+    border-radius: var(--border-radius-medium); 
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    transition: var(--transition-base);
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+}
+
+#new-chat-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* 侧边栏收起时的新建对话按钮样式 */
+.sidebar.collapsed #new-chat-button {
+    width: 30px;
+    height: 30px;
+    padding: calc(var(--spacing-sm) + 4px);
+    display: flex;
+    margin: auto;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 新建对话按钮中的文本 */
+#new-chat-button .button-text {
+    display: inline;
+    transition: opacity 0.3s ease;
+}
+
+#new-chat-button .button-icon {
+    display: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.sidebar.collapsed #new-chat-button .button-text {
+    display: none;
+}
+
+.sidebar.collapsed #new-chat-button .button-icon {
+    display: inline;
+}
+
+/* 对话历史列表 */
+#conversation-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-grow: 1;/* 占据剩余空间 */
+    min-height: 0; 
+    max-height: calc(100vh - 350px);
+}
+
+#conversation-list li {
+    padding: calc(var(--spacing-sm) + 2px);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-small);
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-color-on-primary);
+    transition: var(--transition-base);
+    min-height: 0;
+    position: relative; 
+}
+
+#conversation-list li:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+#conversation-list li.active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+#conversation-list li a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    padding-right: 50px; /* 为编辑和删除按钮留出空间 */
+    box-sizing: border-box;
+}
+
+/* 编辑和删除对话按钮通用样式 */
+.delete-conversation-btn,
+.edit-conversation-btn {
+    display: none; /* 默认隐藏 */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);/* 垂直居中 */
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.delete-conversation-btn:hover,
+.edit-conversation-btn:hover {
+    opacity: 1;
+}
+
+#conversation-list li:hover .delete-conversation-btn,
+#conversation-list li:hover .edit-conversation-btn {
+    display: block; /* 悬浮时显示 */
+}
+
+.delete-conversation-btn {
+    right: 8px;
+}
+
+.edit-conversation-btn {
+    right: 32px; /* 位于删除按钮左侧 */
+}
+
+/* 主内容区域 */
+.main-content {
+    position: relative;
+    flex-grow: 1;
+    display: flex; 
+    flex-direction: column; 
+    height: 100vh; /* 确保占满整个视口高度 */
+    box-sizing: border-box;
+    background-color: var(--bg-color-body); 
+    min-width: 0; 
+    position: relative;
+    overflow: hidden; /* 防止内容溢出 */
+}
+
+.main-horizontal-wrapper {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* 聊天界面容器 */
+.chat-interface-wrapper {
+    width: 100%; /* JS动态调整 */
+    min-width: 650px; 
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color-body);
+    overflow: hidden;
+    position: relative;
+    transition: width 0.3s ease; 
+}
+
+.chat-header {
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 背景渐变，模拟毛玻璃效果 */
+    background: linear-gradient(to bottom, rgba(247, 248, 250, 0.95), rgba(247, 248, 250, 0.8));
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    pointer-events: none;
+    flex-shrink: 0; 
+    box-shadow: 0 8px 20px rgba(247, 248, 250, 0.9);
+}
+
+.chat-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    /* 背景从头部背景色平滑过渡到透明 */
+    background: linear-gradient(to bottom, rgba(247, 248, 250, 0.8), rgba(247, 248, 250, 0));
+    pointer-events: none;
+    z-index: -1;
+}
+
+.chat-header h4 {
+    font-size: var(--font-size-h4);
+    color: var(--text-color-base);
+    margin: 0;
+    font-weight: var(--font-weight-bold);
+}
+
+/* 聊天内容容器，处理滚动条 */
+.chat-container {
+    flex-grow: 1;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    scroll-behavior: smooth;
+}
+
+/* 实际聊天消息区域 */
+#chat-area {
+    width: 70%;
+    min-width: 540px;
+    padding: 0 var(--spacing-xl) var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 单条消息通用样式 */
+.message {
+    border-radius: 18px; 
+    max-width: 80%; 
+    word-wrap: break-word;
+    word-break: break-word;
+    font-size: var(--font-size-large); 
+    flex-shrink: 0;
+    white-space: wrap; 
+}
+
+.user-message {
+    margin-top: var(--spacing-md); 
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--primary-color-dark);
+    color: var(--text-color-on-primary);
+    align-self: flex-end;
+    margin-bottom: var(--spacing-md);
+    margin-left: auto;
+    border-bottom-right-radius: var(--border-radius-small);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-left-radius: 18px;
+}
+
+/* AI 消息中工具调用信息展示区域 */
+.ai-message .tool-call-display {
+    background-color: var(--secondary-color-dark, #f4f6f8);
+    border: 1px solid var(--border-color-light, #e0e0e0);
+    border-left: 4px solid var(--primary-color, #eb1400);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+    border-radius: var(--border-radius-medium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 工具调用思考文本 */
+.ai-message .tool-call-display span { 
+    flex-grow: 1;
+    margin-right: var(--spacing-md);
+    font-style: italic;
+    color: var(--text-color-light);
+    font-size: 0.95em;
+}
+
+.ai-message .tool-call-details-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: calc(var(--spacing-xs) + 1px) var(--spacing-sm);
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    font-size: var(--font-size-small);
+    transition: var(--transition-base);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ai-message .tool-call-details-btn:hover {
+    background-color: rgba(235, 20, 0, 0.05); 
+    border-color: var(--primary-color-dark);
+}
+
+/* 数据视窗 */
+.data-view-container {
+    background-color: var(--bg-color-component);
+}
+
+.data-view-container .tool-result-view {
+    padding: var(--spacing-lg);
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.data-view-container .tool-result-view h5 {
+    margin-top: 0;
+    color: var(--text-color-base);
+    font-size: var(--font-size-h5);
+    border-bottom: 1px solid var(--border-color-base);
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+/* 数据视窗中的表格样式 */
+.data-view-container .tool-result-view .result-table,
+.data-view-container .tool-result-view .markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9em;
+    table-layout: auto; /* 自动调整列宽 */ 
+}
+
+.data-view-container .tool-result-view .result-table th,
+.data-view-container .tool-result-view .result-table td,
+.data-view-container .tool-result-view .markdown-body table th,
+.data-view-container .tool-result-view .markdown-body table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left; 
+    word-wrap: break-word; 
+    overflow-wrap: break-word; 
+    min-width: 50px; 
+}
+
+.data-view-container .tool-result-view .result-table th,
+.data-view-container .tool-result-view .markdown-body table th { 
+    background-color: #f2f2f2; 
+    font-weight: bold; 
+}
+
+.data-view-container .tool-result-view .result-table tr:nth-child(even),
+.data-view-container .tool-result-view .markdown-body table tr:nth-child(even) { 
+    background-color: #f9f9f9;
+}
+
+.data-view-container .tool-result-view .result-table tr:hover,
+.data-view-container .tool-result-view .markdown-body table tr:hover { 
+    background-color: #f1f1f1;
+}
+
+/* 输入区域 */
+.input-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg-color-body); 
+    flex-shrink: 0; /* 防止压缩 */
+    z-index: 10; 
+    width: 100%; 
+    box-sizing: border-box; 
+    justify-content: center;
+}
+
+/* 输入框和按钮的容器 */
+.input-container {
+    min-height: 50px; 
+    height: auto; 
+    display: flex;
+    align-items: flex-end;
+    width: 70%;
+    min-width: 550px;
+    background-color: var(--bg-color-component);
+    border: 1px solid var(--border-color-base);
+    border-radius: 24px;
+    padding: 8px 12px;
+    box-shadow: var(--box-shadow-medium);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, height 0.1s ease-out; 
+    box-sizing: border-box; 
+    margin-bottom: var(--spacing-lg);
+    gap: 8px;
+}
+
+.input-container:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(235, 20, 0, 0.1), var(--box-shadow-medium);
+}
+
+/* 输入框左右侧按钮组通用样式 */
+.input-buttons-left,
+.input-buttons-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin: auto;
+}
+
+/* 通用动作按钮和发送按钮基础样式 */
+.input-action-button,
+.send-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.input-action-button {
+    background: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.input-action-button:hover {
+    background-color: var(--bg-color-secondary);
+}
+
+.input-action-button:active {
+    background-color: var(--border-color-light);
+}
+
+.input-action-button img {
+    width: 25px;
+    height: 25px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.input-action-button:hover img {
+    opacity: 1;
+}
+
+/* 发送按钮特殊样式 */
+.send-button {
+    background-color: var(--primary-color-dark);
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    position: relative;
+    margin: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.send-button:hover {
+    background-color: var(--primary-color-dark);
+    opacity: 0.85;
+}
+
+.send-button:disabled {
+    background-color: var(--bg-color-disabled);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.send-button img {
+    width: 20px;
+    height: 20px;
+    transition: opacity 0.2s ease;
+}
+
+/* 消息输入框 */
+#message-input {
+    flex-grow: 1;
+    padding: 10px 0;
+    border: none;
+    font-size: 15px;
+    color: var(--text-color-base);
+    background-color: transparent;
+    min-width: 0;
+    height: auto;
+    outline: none;
+    resize: none; /* 禁止用户手动调整大小 */
+    overflow-y: hidden; 
+    line-height: 1.5; /* 根据字体调整行高 */
+    min-height: calc(1.5em); 
+    max-height: 120px; /* 限制最大高度 */
+    box-sizing: border-box;
+    transition: height 0.1s ease-out; /* 高度变化平滑过渡 */
+}
+
+#message-input::placeholder {
+    color: var(--text-color-light);
+}
+
+/* 语音输入激活状态 */
+.input-action-button.voice-active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.input-action-button.voice-active img {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+/* 风险列表和数据视图等占位符容器的通用样式 */
+.risk-list-container,
+.data-view-container {
+    width: 0; 
+    min-width: 0; 
+    background-color: var(--bg-color-component);
+    border-left: 1px solid var(--border-color-base);
+    display: flex; 
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0; 
+    transition: width 0.3s ease, min-width 0.3s ease; 
+}
+
+.placeholder-content {
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--text-color-light);
+}
+
+.placeholder-content h3 {
+    font-size: var(--font-size-h4);
+    color: var(--text-color-base);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* 风险清单切换按钮 */
+.risk-list-toggle {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-color-on-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: calc(var(--spacing-sm) + 2px) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    margin-bottom: 0; /* 移除底部边距，使用gap代替 */
+    font-size: var(--font-size-base);
+    transition: var(--transition-base);
+    flex-shrink: 0;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    position: relative;
+    order: -1; 
+}
+
+.risk-list-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.risk-list-toggle .bookmark-icon {
+    font-size: 1.1em;
+}
+
+.sidebar.collapsed .risk-list-toggle {
+    padding: calc(var(--spacing-sm) + 2px);
+    justify-content: center;
+}
+
+.sidebar.collapsed .risk-list-toggle .bookmark-text {
+    display: none;
+}
+
+/* 风险清单遮罩层 */
+.risk-list-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.risk-list-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 风险清单主容器 */
+.risk-list-container-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: var(--bg-color-component);
+    border-left: 1px solid var(--border-color-base);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+}
+
+.risk-list-container-panel.visible {
+    right: 0;
+}
+
+/* 风险清单头部 */
+.risk-list-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color-base);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    background-color: var(--bg-color-body);
+}
+
+.risk-list-header h4 {
+    margin: 0;
+    color: var(--text-color-base);
+    font-size: var(--font-size-h4);
+}
+
+.risk-list-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-color-light);
+    padding: 4px;
+    border-radius: var(--border-radius-small);
+    transition: var(--transition-base);
+}
+
+.risk-list-close:hover {
+    background-color: var(--bg-color-secondary);
+    color: var(--text-color-base);
+}
+
+/* 风险清单内容 */
+.risk-list-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: var(--spacing-md);
+}
+
+.risk-list-loading,
+.risk-list-error,
+.risk-list-empty {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-color-light);
+}
+
+.risk-list-error button {
+    background-color: var(--primary-color);
+    color: var(--text-color-inverse);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    margin-top: var(--spacing-sm);
+}
+
+/* 风险清单统计 */
+.risk-list-stats {
+    background-color: var(--bg-color-secondary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    font-size: var(--font-size-small);
+    color: var(--text-color-light);
+}
+
+.risk-list-stats span {
+    white-space: nowrap;
+}
+
+/* 风险项列表 */
+.risk-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* 单个风险项 */
+.risk-item {
+    background-color: var(--bg-color-body);
+    border: 1px solid var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-md);
+    transition: var(--transition-base);
+}
+
+.risk-item:hover {
+    border-color: var(--border-color-dark);
+    box-shadow: var(--box-shadow-small);
+}
+
+.risk-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-sm);
+    gap: var(--spacing-sm);
+}
+
+.risk-item-title {
+    margin: 0;
+    font-size: var(--font-size-base);
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    flex-grow: 1;
+    line-height: 1.4;
+}
+
+.risk-item-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.risk-status-select {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color-base);
+    border-radius: var(--border-radius-small);
+    font-size: var(--font-size-small);
+    background-color: var(--bg-color-component);
+    color: var(--text-color-base);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.risk-status-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.risk-item-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--border-radius-small);
+    transition: var(--transition-base);
+    font-size: var(--font-size-base);
+}
+
+.risk-item-delete:hover {
+    background-color: #ffebee;
+}
+
+.risk-item-description {
+    color: var(--text-color-base);
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-sm);
+    word-wrap: break-word;
+}
+
+.risk-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--font-size-small);
+    color: var(--text-color-light);
+}
+
+/* 风险清单提示消息 */
+.risk-list-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    color: white;
+    font-size: var(--font-size-small);
+    z-index: 1002;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.risk-list-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.risk-list-toast.success {
+    background-color: #4caf50;
+}
+
+.risk-list-toast.error {
+    background-color: #f44336;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {/* 滚动条轨道 */
+    background: var(--border-color-light);
+}
+
+::-webkit-scrollbar-thumb {/* 滚动条滑块 */
+    background: var(--border-color-base);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {/* 滑块悬停效果 */
+    background: var(--text-color-light);
+}
+
+::-webkit-scrollbar-button {/* 移除滚动条箭头 */
+    display: none;
+}
+
+/* Firefox滚动条样式 */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color-base) var(--border-color-light);
+}
+
+/* 拖动条样式 */
+.resizer {
+    width: 4px;
+    background-color: var(--border-color-base);
+    cursor: col-resize;
+    flex-shrink: 0;
+    display: none; /* 初始隐藏 */
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.resizer:hover {
+    background-color: var(--border-color-dark);
+}
+
+/* 禁用过渡的辅助类 */
+.no-transition {
+    transition: none !important;
+}
+
+/* 欢迎消息特定样式 */
+#chat-area > div[style*="text-align: center"] {
+    padding: var(--spacing-xl) var(--spacing-md);
+    font-size: 1.3rem;
+    color: var(--text-color-light);
+}
+
+/* 页面加载进度条样式 */
+.page-loading-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: rgba(235, 20, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.3s ease;
+    overflow: hidden;
+}
+
+.page-loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, 
+        var(--primary-color) 0%, 
+        var(--primary-color-dark) 50%, 
+        var(--primary-color) 100%);
+    background-size: 200% 100%;
+    animation: loading-bar-shimmer 1.5s infinite;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgba(235, 20, 0, 0.3);
+}
+
+@keyframes loading-bar-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* 思考指示器样式 */
+.thinking-indicator {
+    display: flex; /* 添加这行 */
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 4px 0;
+    font-style: italic;
+    color: var(--text-color-light);
+}
+
+.thinking-icon {
+    width: 16px;
+    height: 16px;
+    animation: thinking-spin 1.5s linear infinite;
+}
+
+@keyframes thinking-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,33 @@
+/* ===============================================
+   LangGraph 智慧审查工作流 - 主样式文件
+   =============================================== */
+
+/* 导入本地主题变量 */
+@import url('./theme.css');
+
+/* 导入基础样式 */
+@import url('./base.css');
+
+/* 导入组件样式 */
+@import url('./plan-panel.css');
+@import url('./execution-panel.css');
+@import url('./components.css');
+@import url('./messages-unified.css');
+
+/* 导入动画效果 */
+@import url('./animations.css');
+
+/* 导入响应式设计 */
+@import url('./responsive.css');
+
+/* 
+   模块说明：
+   - theme.css: 本地主题变量（颜色、字体、间距等）
+   - base.css: 基础样式（重置、字体、容器、滚动条等）
+   - plan-panel.css: 左侧计划面板相关样式
+   - execution-panel.css: 右侧执行面板相关样式
+   - components.css: 通用组件样式（按钮、状态指示器等）
+   - messages-unified.css: 统一的消息相关样式（AI消息、工作流消息等）
+   - animations.css: 动画和过渡效果
+   - responsive.css: 响应式设计和媒体查询
+*/

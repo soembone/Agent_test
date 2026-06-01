@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题处置</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="../../../../assets/css/loadingBar.css">
+    <style>
+        .stats-card {
+            transition: all 0.3s ease;
+            border-radius: 0;
+            box-shadow: none;
+            border: 1px solid #e6e6e6;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: none;
+        }
+
+        .stats-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stats-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .total-highlight {
+            background: rgb(47,150,136);
+            color: white;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 0;
+            box-shadow: none;
+            border: 1px solid #e6e6e6;
+        }
+
+        .stats-container {
+            height: 430px;
+        }
+
+        .progress-container {
+            height: 100px;
+        }
+
+        .layui-col-md2 {
+            height: 100%;
+        }
+
+        .stats-column {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-card-item {
+            flex: 1;
+            margin-bottom: 10px;
+        }
+        
+        .stats-card-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .stats-card-total {
+            height: calc(33.33% - 6.67px);
+            margin-bottom: 10px;
+        }
+        
+        .stats-card-normal {
+            height: calc(33.33% - 6.67px);
+            margin-bottom: 10px;
+        }
+        
+        .stats-card-normal:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-content {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .form-title {
+            font-size: 24px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            flex: 1;
+            text-align: center;
+        }
+
+        .form-actions {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .main-content {
+            margin-bottom: 83px;
+        }
+
+        .form-container {
+            margin-top: 20px;
+            clear: both;
+        }
+        .layui-progress-text {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layui-fluid">
+        <blockquote class="layui-elem-quote" style="margin-top: 15px;">
+            欢迎使用萨南油田AI云清风智能监督模型
+        </blockquote>
+
+        <div class="main-content">
+            <!-- 统计信息上部分 -->
+            <div class="layui-row layui-col-space15 stats-container" style="margin: 5px 0;">
+                <!-- 第一列统计卡片 -->
+                <div class="layui-col-md2">
+                    <div class="stats-column">
+                        <!-- 总数量 -->
+                        <div class="layui-card stats-card total-highlight stats-card-total">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number">
+                                    <span id="total_count">0</span>
+                                </div>
+                                <div class="stats-label" style="color: rgba(255,255,255,0.9);">总数量</div>
+                                <div style="font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px;">
+                                    全部问题
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 人工核查 -->
+                        <div class="layui-card stats-card stats-card-normal">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number" style="color: #FA8C16;">
+                                    <span id="verified_count">0</span>
+                                </div>
+                                <div class="stats-label">人工核查</div>
+                                <div style="width: 30px; height: 4px; background: #FA8C16; margin: 8px auto;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 移交线索 -->
+                        <div class="layui-card stats-card stats-card-normal">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number" style="color: #722ED1;">
+                                    <span id="accepted_count">0</span>
+                                </div>
+                                <div class="stats-label">移交线索</div>
+                                <div style="width: 30px; height: 4px; background: #722ED1; margin: 8px auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二列统计卡片 -->
+                <div class="layui-col-md2">
+                    <div class="stats-column">
+                        <!-- 未处置 -->
+                        <div class="layui-card stats-card stats-card-normal">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number" style="color: #FFB800;">
+                                    <span id="pending_count">0</span>
+                                </div>
+                                <div class="stats-label">未处置</div>
+                                <div style="width: 30px; height: 4px; background: #FFB800; margin: 8px auto;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 形成底稿 -->
+                        <div class="layui-card stats-card stats-card-normal">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number" style="color: #FF4D4F;">
+                                    <span id="manuscript_count">0</span>
+                                </div>
+                                <div class="stats-label">形成底稿</div>
+                                <div style="width: 30px; height: 4px; background: #FF4D4F; margin: 8px auto;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 忽略 -->
+                        <div class="layui-card stats-card stats-card-normal">
+                            <div class="layui-card-body card-content" style="padding: 20px;">
+                                <div class="stats-number" style="color: #999;">
+                                    <span id="rejected_count">0</span>
+                                </div>
+                                <div class="stats-label">忽略</div>
+                                <div style="width: 30px; height: 4px; background: #d9d9d9; margin: 8px auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 图表区域 -->
+                <div class="layui-col-md8" style="height: 100%;">
+                    <div class="layui-card chart-container" style="height: 100%;">
+                        <div class="layui-card-header" style="background: #f8f9fa; border-radius: 0;">
+                            <span style="font-size: 14px; font-weight: bold;">处置情况统计</span>
+                        </div>
+                        <div class="layui-card-body" style="padding: 20px; height: calc(100% - 50px);">
+                            <div id="dispose-chart" style="width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计信息下部分 - 处置进度条 -->
+            <div class="layui-row layui-col-space15 progress-container" style="margin: 0;">
+                <div class="layui-col-md12">
+                    <div class="layui-card stats-card">
+                        <div class="layui-card-header" style="background: #f8f9fa; border-radius: 0;">
+                            <span style="font-size: 14px; font-weight: bold;">处置进度</span>
+                        </div>
+                        <div class="layui-card-body" style="padding: 20px;">
+                            <div style="margin-bottom: 15px;">
+                                <span style="font-size: 14px; color: #666;">已处置问题</span>
+                                <span style="float: right; font-size: 14px; color: #333;" id="processed-ratio">0%</span>
+                            </div>
+                            <div class="layui-progress" lay-showpercent="no">
+                                <div class="layui-progress-bar" id="progress-bar" lay-percent="0%" style="background: linear-gradient(to right, #52c41a, #73d13d);"></div>
+                            </div>
+                            <div style="margin-top: 10px; font-size: 12px; color: #999;">
+                                已处置 = 人工核查 + 形成底稿 + 移交线索
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 表单部分 -->
+        <div class="layui-card" style="margin: 7px;">
+            <div class="layui-card-header" style="background: #f8f9fa; border-radius: 0; padding: 16px;">
+                <div class="form-header">
+                    <div class="form-title">
+                        <span>监督检查问题清单</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="layui-btn layui-btn-primary layui-border-blue" id="create-dispose">
+                            <i class="layui-icon layui-icon-add-circle-fine"></i>新增问题
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="layui-card-body">
+                <table class="layui-table" id="dispose" lay-filter="dispose" lay-options="">
+                    <thead>
+                        <tr>
+                            <th lay-options="{ type: 'checkbox'}"></th>
+                            <th lay-options="{ type: 'numbers', title: '序号' }"></th>
+                            <th lay-options="{ field: 'title', title: '问题名称' }"></th>
+                            <th lay-options="{ field: 'company' ,title: '单位' ,edit: 'textarea'}">
+                            </th>
+                            <th lay-options="{ field: 'description',title:'问题描述', edit: 'textarea' }"></th>
+                            <th lay-options="{ field: 'amount',title:'问题金额(万元)', edit: 'textarea' }">
+                            </th>
+                            <th lay-options="{ field: 'is_rectified',title:'是否整改', templet: '#TPL-select-demo'}">
+                            </th>
+                            <th lay-options="{ field: 'deadline',title:'整改期限', templet: '#TPL-laydate-demo'}">
+                            </th>
+                            <th
+                                lay-options="{ field: 'rectification_measures',title:'整改的具体措施及情况说明', edit: 'textarea'}">
+                            </th>
+                            <th lay-options="{ field: 'status',title:'处置情况', templet: '#status', sort: true }"></th>
+                            <th lay-options="{ title:'操作', templet: '#preview',width:80 }"></th>
+                        </tr>
+                    </thead>
+                </table>
+                <script type="text/html" id="status">
+                    {{# if(d.status === '人工核实'){ }}
+                        <span style="background: #FA8C16; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{= d.status }}</span>
+                    {{# } else if(d.status === '形成底稿'){ }}
+                        <a href="javascript:void(0)" style="background: #FF4D4F; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px; text-decoration: none;" lay-event="draftFile">{{= d.status }}</a>
+                    {{# } else if(d.status === '移交线索'){ }}
+                        <a href="javascript:void(0)" style="background: #722ED1; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px; text-decoration: none;" lay-event="draftFile">{{= d.status }}</a>
+                    {{# } else if(d.status === '忽略'){ }}
+                        <span style="background: #F0F0F0; color: #666; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{= d.status }}</span>
+                    {{# } else if(d.status === '未处置'){ }}
+                        <span style="background: #FFB800; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{= d.status }}</span>
+                    {{# } else { }}
+                        <span style="background: #1E9FFF; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{= d.status || '未知' }}</span>
+                    {{# } }}
+                </script>
+                <script type="text/html" id="toolbar">
+                    <div class="layui-btn-container">
+                    <button class="layui-btn" lay-event="manual" style="background-color: #FA8C16; border-color: #FA8C16;">人工核实</button>
+                    <button class="layui-btn" lay-event="draft" style="background-color: #FF4D4F; border-color: #FF4D4F;">形成底稿</button>
+                    <button class="layui-btn" lay-event="transfer" style="background-color: #722ED1; border-color: #722ED1;">移交线索</button>
+                    <button class="layui-btn layui-bg-blue" lay-event="ignore">忽略</button>
+                    <button class="layui-btn" lay-event="save" style="margin-left: 30px;">保存</button>
+                    <span style="color: rgb(117, 114, 114);">
+                        <i class="layui-icon layui-icon-tips" style="font-size: small;">注意：操作数据之前，请先选中数据</i>
+                    </span>    
+                    </div>
+                </script>
+                <!-- select -->
+                <script type="text/html" id="TPL-select-demo">
+                    {{#  var options = ["是","否"]; }} <!-- 固定选项数组 -->
+                    <select name="is_rectified" lay-filter="select-demo" lay-append-to="body">
+                    <option value="">请选择</option>
+                    {{#  layui.each(options, function(i, v){ }} <!-- 遍历固定数组 -->
+                    <option value="{{= v }}" {{= v === (d.is_rectified || '') ? 'selected' : '' }}>{{= v }}</option>
+                    {{#  }); }}
+                    </select> 
+                </script>
+                <!-- laydate -->
+                <script type="text/html" id="TPL-laydate-demo">
+                    <input class="layui-input laydate-demo" placeholder="选择日期" value="{{= d.deadline || '' }}">
+                </script>
+                <script type="text/html" id="preview">
+                    <div class="layui-clear-space">
+                    <a class="layui-btn layui-btn-xs" lay-event="preview">预览</a>
+                </script>
+            </div>
+        </div>
+    </div>
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script src="../../../../assets/js/echarts.js"></script>
+    <script type="module" src="./dispose.js"></script>
+</body>
+
+</html>

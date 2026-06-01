@@ -1,0 +1,353 @@
+/* 文件上传模态框样式 */
+.upload-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.upload-modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.upload-modal-content {
+    background-color: var(--bg-color-component);
+    border-radius: var(--border-radius-large);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--box-shadow-large);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.upload-modal.visible .upload-modal-content {
+    transform: translateY(0);
+}
+
+.upload-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color-base);
+    flex-shrink: 0;
+}
+
+.upload-modal-header h4 {
+    margin: 0;
+    color: var(--text-color-base);
+    font-size: var(--font-size-h4);
+}
+
+.upload-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-color-light);
+    padding: 4px;
+    border-radius: var(--border-radius-small);
+    transition: var(--transition-base);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-modal-close:hover {
+    background-color: var(--bg-color-secondary);
+    color: var(--text-color-base);
+}
+
+.upload-modal-body {
+    flex-grow: 1;
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.upload-drop-zone {
+    border: 2px dashed var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-xl);
+    text-align: center;
+    background-color: var(--bg-color-secondary);
+    cursor: pointer;
+    transition: var(--transition-base);
+    margin-bottom: var(--spacing-lg);
+}
+
+.upload-drop-zone:hover,
+.upload-drop-zone.drag-over {
+    border-color: var(--primary-color);
+    background-color: rgba(235, 20, 0, 0.02);
+}
+
+.upload-drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.6;
+}
+
+.upload-drop-zone p {
+    margin: 0;
+    color: var(--text-color-base);
+    font-size: var(--font-size-base);
+}
+
+.upload-link {
+    color: var(--primary-color);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.upload-hint {
+    font-size: var(--font-size-small) !important;
+    color: var(--text-color-light) !important;
+}
+
+/* 文件列表样式 */
+.upload-file-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.upload-file-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    margin-bottom: var(--spacing-sm);
+    background-color: var(--bg-color-body);
+    transition: var(--transition-base);
+}
+
+.upload-file-item:hover {
+    border-color: var(--border-color-dark);
+}
+
+.upload-file-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color-secondary);
+    border-radius: var(--border-radius-small);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-light);
+}
+
+.upload-file-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.upload-file-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-color-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.upload-file-meta {
+    font-size: var(--font-size-small);
+    color: var(--text-color-light);
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.upload-file-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.upload-file-remove {
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--border-radius-small);
+    transition: var(--transition-base);
+    font-size: 16px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-file-remove:hover {
+    background-color: #ffebee;
+    color: #f44336;
+}
+
+/* 文件上传进度条 */
+.upload-file-progress {
+    width: 100%;
+    height: 4px;
+    background-color: var(--bg-color-secondary);
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.upload-file-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-color-dark));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.upload-file-status {
+    font-size: var(--font-size-small);
+    margin-top: 2px;
+}
+
+.upload-file-status.success {
+    color: #4caf50;
+}
+
+.upload-file-status.error {
+    color: #f44336;
+}
+
+.upload-file-status.uploading {
+    color: var(--primary-color);
+}
+
+.upload-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-top: 1px solid var(--border-color-base);
+    flex-shrink: 0;
+}
+
+.upload-confirm-btn,
+.upload-cancel-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    transition: var(--transition-base);
+    border: 1px solid transparent;
+}
+
+.upload-confirm-btn {
+    background-color: var(--primary-color);
+    color: var(--text-color-on-primary);
+    border-color: var(--primary-color);
+}
+
+.upload-confirm-btn:hover:not(:disabled) {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+}
+
+.upload-confirm-btn:disabled {
+    background-color: var(--bg-color-disabled);
+    color: var(--text-color-disabled);
+    border-color: var(--border-color-light);
+    cursor: not-allowed;
+}
+
+.upload-cancel-btn {
+    background-color: transparent;
+    color: var(--text-color-base);
+    border-color: var(--border-color-base);
+}
+
+.upload-cancel-btn:hover {
+    background-color: var(--bg-color-secondary);
+    border-color: var(--border-color-dark);
+}
+
+/* 已上传文件在输入框中的显示 */
+.uploaded-files {
+    background-color: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs); 
+    padding: var(--spacing-xs) var(--spacing-sm); 
+    width: 70%; 
+    min-width: 550px; 
+    box-sizing: border-box;
+    box-shadow: 0 -3px 5px -2px rgba(0, 0, 0, 0.12);
+}
+
+.uploaded-file {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background-color: var(--bg-color-secondary);
+    border: 1px solid var(--border-color-base);
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: var(--font-size-small);
+    color: var(--text-color-base);
+    max-width: 200px;
+}
+
+.uploaded-file-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+}
+
+.uploaded-file-remove {
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition-base);
+    flex-shrink: 0;
+}
+
+.uploaded-file-remove:hover {
+    background-color: var(--border-color-light);
+    color: var(--text-color-base);
+}

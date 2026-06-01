@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传数据</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="../../../../assets/css/loadingBar.css">
+</head>
+
+<body>
+    <div class="layui-fluid">
+        
+                <!-- 连接按钮区域 -->
+                <div class="layui-form-item" style="margin: 20px 0;">
+                    <button type="button" class="layui-btn layui-btn-lg layui-bg-blue" id="connect-a5-database">
+                        <i class="layui-icon layui-icon-link"></i>连接A5数据库
+                    </button>
+                </div>
+                
+                <!-- 状态提示区域 -->
+                <div id="connection-status" style="display: none; text-align: center; margin: 20px 0;">
+                    <div class="layui-elem-quote layui-quote-nm" style="background-color: #5FB878; color: white;">
+                        <i class="layui-icon layui-icon-ok-circle"></i>
+                        数据库迁移成功！已连接A5迁移数据库
+                    </div>
+                </div>
+
+                <!-- 数据表格区域 -->
+                <div id="data-table-container" style="display: none;">
+                    <div style="margin: 20px 0;">
+                        <h3 style="color: #333;">部分数据如下：</h3>
+                    </div>
+                    <table class="layui-hide" id="a5-data-table" lay-filter="a5-data-table"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script type="module" src="./a5_new.js"></script>
+</body>
+
+</html>

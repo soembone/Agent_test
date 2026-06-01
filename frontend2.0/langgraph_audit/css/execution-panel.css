@@ -1,0 +1,94 @@
+/* ===============================================
+   右侧执行面板 - Execution Panel Styles
+   =============================================== */
+
+.execution-panel {
+    flex: 1;
+    background: var(--bg-color-component);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 执行头部 */
+.execution-header {
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 背景渐变，模拟毛玻璃效果 */
+    background: linear-gradient(to bottom, rgba(247, 248, 250, 0.95), rgba(247, 248, 250, 0.8));
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    flex-shrink: 0; 
+    box-shadow: 0 8px 20px rgba(247, 248, 250, 0.9);
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+    position: relative;
+}
+
+.execution-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    /* 背景从头部背景色平滑过渡到透明 */
+    background: linear-gradient(to bottom, rgba(247, 248, 250, 0.8), rgba(247, 248, 250, 0));
+    pointer-events: none;
+    z-index: -1;
+}
+
+.execution-title {
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+    color: var(--text-color-base);
+}
+
+
+/* 执行内容区域 */
+.execution-content {
+    flex: 1;
+    padding: var(--spacing-lg);
+    background: var(--bg-color-body);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    scroll-behavior: smooth;
+    /* 优化滚动性能 */
+    -webkit-overflow-scrolling: touch;
+    /* 防止滚动条抽动的样式优化 */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color-dark) var(--border-color-light);
+}
+
+.execution-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.execution-content::-webkit-scrollbar-track {
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-small);
+}
+
+.execution-content::-webkit-scrollbar-thumb {
+    background: var(--border-color-dark);
+    border-radius: var(--border-radius-small);
+}
+
+.execution-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color-light);
+}
+
+/* 控制区域 */
+.controls {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--bg-color-component);
+    border-top: var(--border-width-base) solid var(--border-color-light);
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    flex-wrap: wrap;
+}

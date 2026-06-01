@@ -1,0 +1,64 @@
+/* 新增日期段落居中样式 */
+.report-markdown h1+p {
+    text-align: center;
+    margin: 2em 0;
+    /* 修改为对称边距 */
+}
+
+/* 新增标题居中 */
+.report-markdown h1 {
+    color: #16baaa;
+    font-size: 28px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* 新增代码渲染样式 */
+.report-markdown {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.8;
+    text-indent: 2em;
+    /* 添加首行缩进 */
+}
+
+.report-markdown p {
+    margin: 0.8em 0;
+    /* 增加段落间距 */
+}
+
+.report-markdown h2 {
+    color: #16baaa;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+.report-markdown ul {
+    padding-left: 30px;
+    list-style-type: square;
+}
+
+.report-markdown table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.report-markdown td,
+.report-markdown th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+/* 输入框样式 */
+.layui-input-inline {
+    margin-right: 10px;
+}
+
+#context-input {
+    padding: 8px 12px;
+    border: 1px solid #16baaa;
+    border-radius: 4px;
+}

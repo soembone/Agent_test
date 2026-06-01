@@ -1,0 +1,74 @@
+:root {
+    --primary-color: rgb(235, 20, 0);
+    --primary-color-dark: rgb(190, 15, 0);
+    --primary-color-light: rgb(255, 70, 50);
+
+    --secondary-color: rgb(255, 255, 255);
+    --secondary-color-dark: rgb(240, 240, 240);
+
+    --accent-color: rgb(245, 165, 0);
+    --accent-color-dark: rgb(210, 135, 0);
+    --accent-color-light: rgb(255, 195, 60);
+
+    --text-color-base: rgb(51, 51, 51);
+    --text-color-light: rgb(102, 102, 102);
+    --text-color-extra-light: rgb(153, 153, 153);
+    --text-color-on-primary: var(--secondary-color);
+    --text-color-inverse: var(--secondary-color);
+    --link-color: var(--primary-color);
+    --link-hover-color: var(--primary-color-dark);
+
+    --bg-color-body: rgb(247, 248, 250);
+    --bg-color-component: var(--secondary-color);
+    --bg-color-hover: rgb(230, 230, 230);
+    --bg-color-disabled: rgb(220, 220, 220);
+
+    --border-color-base: rgb(221, 221, 221);
+    --border-color-light: rgb(238, 238, 238);
+    --border-color-dark: rgb(200, 200, 200);
+    --border-radius-small: 3px;
+    --border-radius-medium: 5px;
+    --border-radius-large: 8px;
+    --border-width-base: 1px;
+
+    --font-size-base: 14px;
+    --font-size-small: 12px;
+    --font-size-large: 16px;
+    --font-size-h1: 2.2rem;
+    --font-size-h2: 1.8rem;
+    --font-size-h3: 1.5rem;
+    --font-size-h4: 1.2rem;
+    --font-size-h5: 1rem;
+
+    --line-height-base: 1.6;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+
+    --spacing-unit: 8px;
+    --spacing-xs: calc(0.5 * var(--spacing-unit));
+    --spacing-sm: var(--spacing-unit);
+    --spacing-md: calc(2 * var(--spacing-unit));
+    --spacing-lg: calc(3 * var(--spacing-unit));
+    --spacing-xl: calc(4 * var(--spacing-unit));
+    --spacing-xxl: calc(6 * var(--spacing-unit));
+
+    --box-shadow-small: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --box-shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --box-shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    --z-index-dropdown: 1000;
+    --z-index-sticky: 1020;
+    --z-index-fixed: 1030;
+    --z-index-modal-backdrop: 1040;
+    --z-index-modal: 1050;
+    --z-index-popover: 1060;
+    --z-index-tooltip: 1070;
+
+    --transition-base: all 0.2s ease-in-out;
+
+    --color-success: rgb(40, 167, 69);
+    --color-info: rgb(23, 162, 184);
+    --color-warning: rgb(255, 193, 7);
+    --color-danger: rgb(220, 53, 69);
+}

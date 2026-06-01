@@ -1,0 +1,67 @@
+
+.layui-table tbody tr td {
+    vertical-align: middle;
+    padding: 8px 15px;
+}
+
+/* 表格内容区域样式优化 */
+.layui-table tbody tr td .layui-table-cell {
+    height: auto;
+    line-height: 1;
+}
+
+/* 保持页面稳定性 */
+.layui-table-view {
+    position: relative;
+    min-height: 480px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* 表格加载状态优化 */
+.layui-table-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 999;
+}
+
+/* 表格容器样式优化 */
+.layui-table-box {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 搜索按钮样式优化 */
+#searchBtn:focus, #reload:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 优化语义搜索的表格行高 */
+.layui-table[lay-filter="table_knowledge_filter"] tbody tr {
+    min-height: 80px;
+}
+
+/* 搜索提示样式 */
+#searchTips {
+    transition: all 0.3s ease;
+}
+
+/* 加载状态优化 */
+.layui-layer-shade {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 平滑的加载提示 */
+.layui-layer-msg {
+    animation: fadeInOut 0.3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+

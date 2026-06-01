@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <title>AI云清风</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <link rel="stylesheet" href="../layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="../layuiadmin/style/admin.css" media="all">
+  <link rel="stylesheet" href="../../../assets/css/waterMark.css">
+  <link rel="stylesheet" href="../../../assets/css/layui-theme-dark-selector.css">
+
+  <script>
+    /^http(s*):\/\//.test(location.href) || alert('请先部署到 localhost 下再访问');
+  </script>
+</head>
+
+<body class="layui-layout-body">
+
+  <div id="LAY_app">
+    <div class="layui-layout layui-layout-admin">
+      <div class="layui-header">
+        <!-- header区域 -->
+        <ul class="layui-nav layui-layout-left">
+          <li class="layui-nav-item layadmin-flexible" lay-unselect>
+            <a href="javascript:;" layadmin-event="flexible" title="侧边伸缩">
+              <i class="layui-icon layui-icon-shrink-right" id="LAY_app_flexible"></i>
+            </a>
+          </li>
+          <li class="layui-nav-item" lay-unselect>
+            <a href="javascript:;" layadmin-event="refresh" title="刷新">
+              <i class="layui-icon layui-icon-refresh-3"></i>
+            </a>
+          </li>
+          <li class="layui-nav-item layui-hide-xs" lay-unselect>
+            <label style="color:#fff; font-size: 1.2rem;">油气生产单位智能监督平台</label>
+          </li>
+        </ul>
+        <ul class="layui-nav layui-layout-right" lay-filter="layadmin-layout-right">
+
+          <li class="layui-nav-item layui-hide-xs" lay-unselect>
+            <a href="javascript:;" layadmin-event="note">
+              <i class="layui-icon layui-icon-note"></i>
+            </a>
+          </li>
+          <li class="layui-nav-item layui-hide-xs" lay-unselect>
+            <a href="javascript:;" layadmin-event="fullscreen">
+              <i class="layui-icon layui-icon-screen-full"></i>
+            </a>
+          </li>
+          <li class="layui-nav-item" lay-unselect>
+            <a href="javascript:;">
+              <cite id="userinfo">admin</cite>
+            </a>
+            <dl class="layui-nav-child">
+              <dd><a lay-href="system/info.html">基本资料</a></dd>
+              <dd><a lay-href="system/password.html">修改密码</a></dd>
+              <hr>
+              <dd layadmin-event="logout" style="text-align: center;"><a>退出</a></dd>
+            </dl>
+          </li>
+
+          <li class="layui-nav-item layui-hide-xs" lay-unselect>
+            <a href="javascript:;" layadmin-event="about"><i class="layui-icon layui-icon-more-vertical"></i></a>
+          </li>
+          <li class="layui-nav-item layui-show-xs-inline-block layui-hide-sm" lay-unselect>
+            <a href="javascript:;" layadmin-event="more"><i class="layui-icon layui-icon-more-vertical"></i></a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 侧边菜单 -->
+      <div class="layui-side layui-side-menu">
+        <div class="layui-side-scroll">
+          <div class="layui-logo" lay-href="home/home.html">
+            <label style="font-size: 1.2rem;">AI云清风</label>
+          </div>
+
+          <ul class="layui-nav layui-nav-tree" lay-shrink="all" id="LAY-system-side-menu"
+            lay-filter="layadmin-system-side-menu">
+            <li data-name="home" class="layui-nav-item layui-nav-itemed layui-this">
+              <a href="javascript:;" lay-href="home/home.html" lay-tips="首页" lay-direction="2">
+                <i class="layui-icon layui-icon-home"></i>
+                <cite>首页</cite>
+              </a>
+            </li>
+            <li data-name="guide" class="layui-nav-item">
+              <a href="javascript:;" lay-href="guide/guide.html" lay-tips="工作向导" lay-direction="2">
+                <i class="layui-icon layui-icon-release"></i>
+                <cite>工作向导</cite>
+              </a>
+            </li>
+            <li data-name="upload" class="layui-nav-item">
+              <a href="javascript:;" lay-href="upload/upload.html" lay-tips="数据管理" lay-direction="2">
+                <i class="layui-icon layui-icon-upload-drag"></i>
+                <cite>数据管理</cite>
+              </a>
+            </li>
+            <li data-name="echarts" class="layui-nav-item">
+              <a href="javascript:;" lay-href="echarts/echarts.html" lay-tips="AI·视图分析" lay-direction="2">
+                <i class="layui-icon layui-icon-chart"></i>
+                <cite>AI·视图分析</cite>
+              </a>
+            </li>
+            <li data-name="plan" class="layui-nav-item">
+              <a href="javascript:;" lay-href="plan/plan.html" lay-tips="AI·审查计划" lay-direction="2">
+                <i class="layui-icon layui-icon-engine"></i>
+                <cite>AI·审查计划</cite>
+              </a>
+            </li>
+            <li data-name="app" class="layui-nav-item">
+              <a href="javascript:;" lay-tips="AI·智能审查" lay-direction="2">
+                <i class="layui-icon layui-icon-search"></i>
+                <cite>AI·智能审查</cite>
+              </a>
+              <dl class="layui-nav-child">
+                <dd>
+                  <a lay-href="../../../langgraph_audit/langgraph_audit.html?v=20260422-0908"><i class="layui-icon layui-icon-play"></i>自动审查</a>
+                </dd>
+                <dd>
+                  <a lay-href="app/app.html"><i class="layui-icon layui-icon-chat"></i>对话审查</a>
+                </dd>
+              </dl>
+            </li>
+            <li data-name="dispose" class="layui-nav-item">
+              <a href="javascript:;" lay-href="dispose/dispose.html" lay-tips="问题处置" lay-direction="2">
+                <i class="layui-icon layui-icon-component"></i>
+                <cite>问题处置</cite>
+              </a>
+            </li>
+            <li data-name="report" class="layui-nav-item">
+              <a href="javascript:;" lay-href="report/report.html" lay-tips="AI·报告撰写" lay-direction="2">
+                <i class="layui-icon layui-icon-templeate-1"></i>
+                <cite>AI·报告撰写</cite>
+              </a>
+            </li>
+            <li data-name="archive" class="layui-nav-item">
+              <a href="javascript:;" lay-href="archive/archive.html" lay-tips="组卷存档" lay-direction="2">
+                <i class="layui-icon layui-icon-template-1"></i>
+                <cite>组卷存档</cite>
+              </a>
+            </li>
+            <li data-name="knowledge" class="layui-nav-item">
+              <a href="javascript:;" lay-href="knowledge/knowledge.html" lay-tips="知识库" lay-direction="2">
+                <i class="layui-icon layui-icon-read"></i>
+                <cite>知识库</cite>
+              </a>
+            </li>
+            <li data-name="system" class="layui-nav-item">
+              <a href="javascript:;" lay-tips="系统设置" lay-direction="2">
+                <i class="layui-icon layui-icon-set"></i>
+                <cite>系统设置</cite>
+              </a>
+              <dl class="layui-nav-child">
+                <dd>
+                  <a lay-href="system/info.html"><i class="layui-icon layui-icon-user"></i>基本资料</a>
+                </dd>
+                <dd>
+                  <a lay-href="system/password.html"><i class="layui-icon layui-icon-password"></i>修改密码</a>
+                </dd>
+                <dd>
+                  <a href="javascript:;" layadmin-event="theme"><i class="layui-icon layui-icon-theme"></i>更换主题配色</a>
+                </dd>
+              </dl>
+            </li>
+            <!-- <li data-name="earth" class="layui-nav-item">
+              <a href="javascript:;" lay-href="earth/earth.html" lay-tips="彩蛋" lay-direction="2">
+                <i class="layui-icon layui-icon-loading-1 layui-anim layui-anim-rotate layui-anim-loop"></i>
+                <cite>彩蛋</cite>
+              </a>
+            </li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- 页面标签 -->
+      <div class="layadmin-pagetabs" id="LAY_app_tabs">
+        <div class="layui-icon layadmin-tabs-control layui-icon-prev" layadmin-event="leftPage"></div>
+        <div class="layui-icon layadmin-tabs-control layui-icon-next" layadmin-event="rightPage"></div>
+        <div class="layui-icon layadmin-tabs-control layui-icon-down">
+          <ul class="layui-nav layadmin-tabs-select" lay-filter="layadmin-pagetabs-nav">
+            <li class="layui-nav-item" lay-unselect>
+              <a href="javascript:;"></a>
+              <dl class="layui-nav-child layui-anim-fadein">
+                <dd layadmin-event="closeThisTabs"><a href="javascript:;">关闭当前标签页</a></dd>
+                <dd layadmin-event="closeOtherTabs"><a href="javascript:;">关闭其它标签页</a></dd>
+                <dd layadmin-event="closeAllTabs"><a href="javascript:;">关闭全部标签页</a></dd>
+              </dl>
+            </li>
+          </ul>
+        </div>
+        <div class="layui-tab" lay-unauto lay-allowClose="true" lay-filter="layadmin-layout-tabs">
+          <ul class="layui-tab-title" id="LAY_app_tabsheader">
+            <li lay-id="home/console.html" lay-attr="home/console.html" class="layui-this"><i
+                class="layui-icon layui-icon-home"></i></li>
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- 主体内容 -->
+      <div class="layui-body" id="LAY_app_body">
+        <div class="layadmin-tabsbody-item layui-show">
+          <iframe src="home/home.html" frameborder="0" class="layadmin-iframe"></iframe>
+        </div>
+      </div>
+
+      <!-- 辅助元素，一般用于移动设备下遮罩 -->
+      <div class="layadmin-body-shade" layadmin-event="shade"></div>
+    </div>
+  </div>
+
+  <script src="../layuiadmin/layui/layui.js"></script>
+  <script src="../../../assets/js/watermark.js"></script>
+  <script>
+    layui.config({
+      base: '../layuiadmin/' //静态资源所在路径
+    }).extend({
+      index: 'lib/index' //主入口模块
+    }).use(['index', 'laytpl'], function () {
+      var $ = layui.$;
+      var laytpl = layui.laytpl;
+      var admin = layui.admin;
+
+      $('#userinfo').html(localStorage.getItem('username'));
+      
+      // 页面初始化时高亮首页菜单项
+      var homeMenuItem = document.querySelector('[data-name="home"]');
+      if (homeMenuItem && !homeMenuItem.classList.contains('layui-this')) {
+        homeMenuItem.classList.add('layui-this');
+      }
+      
+      window.addEventListener('message', function (event) {
+        // 确保消息来自当前页面的 iframe
+        if (event.origin !== window.location.origin) return;
+
+        if (event.data.action === 'highlight-menu') {
+          var targetHref = event.data.target;
+
+          // 移除所有菜单项的高亮类
+          document.querySelectorAll('.layui-this').forEach(function (item) {
+            item.classList.remove('layui-this');
+          });
+
+          // 查找并高亮目标菜单项
+          var menuItem = document.querySelector(`a[lay-href="${targetHref}"]`);
+
+          if (menuItem) {
+            menuItem.classList.add('layui-this');
+
+            // 如果是子菜单项，同时高亮父级菜单
+            var parentLi = menuItem.closest('li');
+            if (parentLi) {
+              var parentMenu = parentLi.closest('.layui-menu');
+              if (parentMenu) {
+                parentMenu.classList.add('layui-this');
+              }
+            }
+          }
+        }
+      });
+    })
+    // createWatermark();
+    /** JavaScript */
+    // // 设置为深色主题
+    // document.documentElement.classList.add('dark')
+    // // 恢复浅色主题
+    // document.documentElement.classList.remove('dark')
+    // // 切换深/浅色主题
+    // document.documentElement.classList.toggle('dark')
+  </script>
+
+</body>
+
+</html>

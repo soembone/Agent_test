@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义问题清单</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="../../../../assets/css/loadingBar.css">
+</head>
+
+<body>
+    <div class="layui-fluid">
+        <div class="layui-card">
+            <div class="layui-card-header">问题处置</div>
+            <div class="layui-card-body">
+                <div class="layui-row">
+                    <fieldset class="layui-elem-field layui-field-title">
+                        <legend>自定义问题清单</legend>
+                    </fieldset>
+                    <form class="layui-form">
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">问题名称</label>
+                            <div class="layui-input-block">
+                                <input type="text" name="title" lay-verify="required" autocomplete="off"
+                                    lay-affix="clear" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">单位</label>
+                            <div class="layui-input-block">
+                                <input type="text" name="company" autocomplete="off"
+                                    lay-affix="clear" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item layui-form-text">
+                            <label class="layui-form-label">问题点描述</label>
+                            <div class="layui-input-block">
+                                <textarea class="layui-textarea" name="description" lay-verify="required"
+                                    lay-affix="clear" style="resize:none" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">问题金额(万元)</label>
+                            <div class="layui-input-block">
+                                <input type="number" name="amount" autocomplete="off" step="0.01"
+                                    lay-affix="clear" class="layui-input" placeholder="请输入问题金额">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">是否整改</label>
+                            <div class="layui-input-block">
+                                <select name="is_rectified">
+                                    <option value="">请选择</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">整改期限</label>
+                            <div class="layui-input-block">
+                                <input type="text" name="deadline" id="deadline" autocomplete="off"
+                                    lay-affix="clear" class="layui-input" placeholder="请选择整改期限">
+                            </div>
+                        </div>
+                        <div class="layui-form-item layui-form-text">
+                            <label class="layui-form-label">整改措施说明</label>
+                            <div class="layui-input-block">
+                                <textarea class="layui-textarea" name="rectification_measures"
+                                    lay-affix="clear" style="resize:none" rows="3" placeholder="请输入整改的具体措施及情况说明"></textarea>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">处置情况</label>
+                            <div class="layui-input-block">
+                                <select name="status" lay-filter="status">
+                                    <option value="待处置" selected>待处置</option>
+                                    <option value="人工核实">人工核实</option>
+                                    <option value="形成底稿">形成底稿</option>
+                                    <option value="移交线索">移交线索</option>
+                                    <option value="忽略">忽略</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <div class="layui-input-block">
+                                <button type="submit" class="layui-btn" lay-submit lay-filter="submit">保存</button>
+                                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script type="module" src="./create-dispose.js"></script>
+</body>
+
+</html>

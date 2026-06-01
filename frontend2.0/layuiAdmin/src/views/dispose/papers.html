@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>底稿</title>
+    <link rel="stylesheet" href="./papers.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>监督发现问题工作底稿</h1>
+            <div class="subtitle">内部监督工作专用文档</div>
+        </div>
+
+        <div class="form-container">
+            <table>
+                <tr>
+                    <td class="label-cell">底稿编号</td>
+                    <td class="input-cell" colspan="4">
+                        <input type="text" placeholder="请输入底稿编号" value="20250608001">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">监督项目名称</td>
+                    <td class="input-cell" colspan="4">
+                        <input type="text" placeholder="请输入监督项目名称" value="化学药剂采购专项监督">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">问题名称</td>
+                    <td class="input-cell">
+                        <input type="text" placeholder="请输入问题名称" value="采购计划编制不合规">
+                    </td>
+                    <td class="label-cell">问题来源</td>
+                    <td class="input-cell">
+                        <input type="text" placeholder="请输入问题来源" value="数据审查">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">问题概述</td>
+                    <td class="input-cell" colspan="4">
+                        <textarea placeholder="请简要描述发现的问题...">2023年助洗剂采购未执行“平库存”原则： 
+    - 2023年使用量为1320吨 
+    - 2023年采购1600吨，在未考虑已有库存的情况下超量21.2%，导致2024年采购量异常缩减71.88%</textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">具体情况</td>
+                    <td class="input-cell" colspan="4">
+                        <textarea
+                            placeholder="请详细描述问题具体情况...">经审查《2023年物资需求计划》数据发现，助洗剂申报计划量为1600吨。经审查《2023年污水处理药剂用量统计》数据发现，助洗剂使用量为1320吨，在未考虑已有库存的情况下计划量超出使用量21.2%。油田管理部在2023年助洗剂采购工作中，未严格执行“平库存”管理原则，导致库存积压，并引发2024年同类物料采购需求大幅、异常缩减。此问题涉及金额134.2万元，反映出部门在采购计划、库存管理及成本控制方面存在漏洞。</textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">支撑材料目录</td>
+                    <td class="input-cell" colspan="4">
+                        <div class="section-title">相关证据材料清单</div>
+                        <textarea placeholder="请列出支撑材料...">《2023年物资需求计划》
+《2024年物资需求计划》
+《2023年污水处理药剂用量统计》</textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">处置意见</td>
+                    <td class="input-cell" colspan="4">
+                        <textarea placeholder="请输入处置意见..."></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <table>
+                <tr>
+                    <td class="label-cell" rowspan="3">被检查单位</td>
+                    <td class="signature-cell" colspan="2">
+                        <div class="signature-area">
+                            <div class="section-title">问题责任人签名</div>
+                            <div class="mark">签名区域</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="signature-cell" colspan="2">
+                        <div class="signature-area">
+                            <div>日期</div>
+                            <input type="text" class="date-input" value="">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <table>
+                <tr>
+                    <td class="label-cell" rowspan="2">监督组</td>
+                    <td class="signature-cell" colspan="2">
+                        <div class="signature-area">
+                            <div class="section-title">发现问题承办人签名</div>
+                            <div class="mark">签名区域</div>
+                        </div>
+                    </td>
+                    <td class="signature-cell" colspan="2">
+                        <div class="signature-area">
+                            <div class="section-title">副组长签名</div>
+                            <div class="mark">签名区域</div>
+                        </div>
+                    </td>
+                    <td class="signature-cell">
+                        <div class="signature-area">
+                            <div class="section-title">组长签批</div>
+                            <div class="mark">签名区域</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="signature-cell" colspan="3">
+                        <div class="signature-area">
+                            <div>日期</div>
+                            <input type="text" class="date-input" value="">
+                        </div>
+                    </td>
+                    <td class="signature-cell">
+                        <div class="signature-area">
+                            <div>日期</div>
+                            <input type="text" class="date-input" value="">
+                        </div>
+                    </td>
+                    <td class="signature-cell">
+                        <div class="signature-area">
+                            <div>日期</div>
+                            <input type="text" class="date-input" value="">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <table>
+                <tr>
+                    <td class="label-cell">备注</td>
+                    <td class="input-cell" colspan="4">
+                        <textarea placeholder="请输入备注信息..."></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="btn-group">
+                <button class="btn-save">下载底稿</button>
+                <!-- <button class="btn-print">下载底稿</button> -->
+                <button class="btn-reset">重置表单</button>
+            </div>
+
+            <div class="footer-note">
+                注：本工作底稿为监督工作内部文档，请注意保密 | 填表日期：2025年6月8日
+            </div>
+        </div>
+    </div>
+    <script src="./papers.js"></script>
+</body>
+
+</html>

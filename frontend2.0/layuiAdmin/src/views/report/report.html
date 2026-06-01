@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题处置</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="./report.css">
+    <link rel="stylesheet" href="../../../../assets/css/LoadingBar.css">
+</head>
+
+<body>
+    <div class="layui-fluid">
+        <blockquote class="layui-elem-quote" style="margin-top: 15px;">
+            欢迎使用萨南油田AI云清风智能监督模型
+        </blockquote>
+        <div class="layui-card">
+            <div class="layui-card-header">
+                <span
+                    style="font-size: 18px;color: #fff; background-color: #16baaa; padding: 5px 10px; border-radius: 3px;">撰写报告</span>
+                <div class="layui-form" style="margin-top:10px;">
+                    <div class="layui-form-item">
+                        <div class="layui-input-inline" style="width:400px">
+                            <input type="text" id="context-input" placeholder="请输入撰写报告指导意见" autocomplete="off"
+                                class="layui-input">
+                        </div>
+                        <button type="button" class="layui-btn layui-btn-primary layui-border-green"
+                            id="generate-btn">撰写报告</button>
+                        <button type="button" class="layui-btn layui-btn-primary layui-border-blue"
+                             id="save-btn" style="display: none; margin-left: 10px;">保存报告</button>
+                    </div>
+                </div>
+            </div>
+            <div id="report-container" style="display: none;">
+                <div class="layui-card-body">
+                    <div class="layui-row">
+                        <fieldset class="layui-elem-field layui-field-title">
+                            <legend>为您生成监督报告：</legend>
+                        </fieldset>
+                    </div>
+                    <!-- 线条 -->
+                    <hr class="layui-border-cyan" style="margin: 2em 0;">
+                    <div>
+                        <!-- 撰写报告 -->
+                        <div id="report-content" class="report-markdown"></div>
+                    </div>
+                    <!-- 线条 -->
+                    <hr class="layui-border-cyan" style="margin: 2em 0;">
+                    <div class="layui-btn-container" style="text-align: right;">
+                        <button type="button" class="layui-btn" id="download-btn">下载报告</button>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Saved Reports List -->
+            <div class="layui-row layui-col-space8" style="margin-top: 15px;">
+                <div class="layui-col-md12">
+                    <div class="layui-card">
+                        <div class="layui-card-header">历史报告记录</div>
+                        <div class="layui-card-body">
+                            <table id="saved-reports-table" lay-filter="saved-reports-table"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../../../../assets/js/marked.min.js"></script>
+    <script src="../../../../assets/js/html-docx.js"></script>
+    <script src="../../../../assets/js/FileSaver.min.js"></script>
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script type="module" src="./report.js"></script>
+</body>
+
+</html>

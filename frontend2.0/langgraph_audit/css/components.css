@@ -1,0 +1,184 @@
+/* ===============================================
+   通用组件 - Components Styles
+   =============================================== */
+
+/* 按钮样式 */
+.btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    transition: var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    border: var(--border-width-base) solid transparent;
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--box-shadow-small);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* 按钮变体 */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+    color: var(--text-color-on-primary);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+}
+
+.btn-secondary {
+    background: var(--border-color-light);
+    color: var(--text-color-light);
+    border-color: var(--border-color-light);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-color-hover);
+    border-color: var(--border-color-base);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+    color: var(--text-color-on-primary);
+    border-color: var(--primary-color);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-color-dark));
+    color: var(--text-color-on-primary);
+    border-color: var(--accent-color);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, var(--accent-color-dark), var(--accent-color));
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--color-info), #1e7e9f);
+    color: var(--text-color-on-primary);
+    border-color: var(--color-info);
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #1e7e9f, var(--color-info));
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--color-success), #2e7d32);
+    color: var(--text-color-on-primary);
+    border-color: var(--color-success);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #2e7d32, var(--color-success));
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-medium);
+    border: var(--border-width-base) solid var(--border-color-light);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-color-dark);
+    flex-shrink: 0;
+}
+
+.status-dot.running {
+    background: var(--accent-color);
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 0 4px rgba(245, 165, 0, 0.2);
+}
+
+.status-dot.completed {
+    background: var(--color-success);
+}
+
+.status-dot.error {
+    background: var(--primary-color);
+    animation: shake 0.5s infinite;
+}
+
+/* 加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid var(--text-color-on-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* 步骤详情容器 */
+.step-detail-container {
+    background: var(--bg-color-component);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+    border: var(--border-width-base) solid var(--border-color-light);
+    box-shadow: var(--box-shadow-small);
+}
+
+.step-detail-title {
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.step-detail-content h4 {
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+    font-size: var(--font-size-base);
+}
+
+.step-detail-content ul {
+    margin-left: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.step-detail-content li {
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-color-light);
+}

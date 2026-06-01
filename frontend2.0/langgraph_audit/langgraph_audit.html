@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>LangGraph 智慧审查工作流</title>
+    <link rel="stylesheet" href="./css/main.css?v=20260422-0908">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧计划面板 -->
+        <div class="plan-panel">
+            <div class="plan-header">
+                <div class="plan-title" id="planTitle">审查计划</div>
+                <div class="plan-overview collapsed" id="planOverview">
+                    <span class="plan-overview-placeholder">点击展开计划概览</span>
+                    <div class="plan-overview-content">等待加载审查计划...</div>
+                </div>
+                <div class="progress-text" id="progressText">0% 完成</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="steps-list" id="stepsList">
+                <!-- 步骤将通过JavaScript动态加载 -->
+            </div>
+        </div>
+
+        <!-- 右侧执行面板 -->
+        <div class="execution-panel">
+            <div class="execution-header">
+                <div class="execution-title">自动审查</div>
+            </div>
+            
+            <div class="execution-content" id="executionContent">
+                <!-- 动态消息将在这里渲染 -->
+            </div>
+            
+            <div class="controls">
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">准备就绪</span>
+                </div>
+                <button class="btn btn-primary" id="startBtn">
+                    <span id="startBtnText">开始审查</span>
+                </button>
+                <button class="btn btn-secondary" id="refreshBtn">
+                    刷新状态
+                </button>
+                <button class="btn btn-info" id="checkpointBtn">
+                    检查点
+                </button>
+                <button class="btn btn-danger" id="stopBtn">
+                    重置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../assets/js/config.js?v=20260422-0908"></script>
+    <script src="../assets/js/marked.min.js?v=20260422-0908"></script>
+    <script type="module" src="./langgraph_audit.js?v=20260422-0908"></script>
+</body>
+</html>

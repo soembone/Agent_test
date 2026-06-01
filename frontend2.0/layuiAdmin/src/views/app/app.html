@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萨南油田AI云清风智能监督模型</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="./css/upload_file.css">
+    <link rel="stylesheet" href="./css/ai-message.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <!-- 侧边栏顶部区域 -->
+            <div class="sidebar-header">
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <img src="../../../../assets/images/sidebar_in.png" alt="收起" id="sidebar-toggle-icon" title="收起侧边栏">
+                </button>
+            </div>
+            <!-- 新建对话按钮区域 -->
+            <div class="sidebar-new-chat-section">
+                <button id="new-chat-button">
+                    <span class="button-text">+ 新建对话</span>
+                    <span class="button-icon" title="新建对话">+</span>
+                </button>
+            </div>
+            <!-- 侧边栏内容区域 -->
+            <div class="sidebar-content">
+                <h4>对话历史</h4>
+                <hr>
+                <ul id="conversation-list">
+                </ul>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="main-horizontal-wrapper">
+                <!-- 风险列表容器 -->
+                <div class="risk-list-container">
+                    <div class="placeholder-content">
+                        <h5>风险列表</h5>
+                    </div>
+                </div>
+                <!-- 聊天界面容器 -->
+                <div class="chat-interface-wrapper">
+                    <div class="chat-header">
+                        <h4 id="conversation-title">智慧审查助手</h4>
+                    </div>
+                    <div class="chat-container">
+                        <div id="chat-area">
+                        </div>
+                    </div>
+                    <div class="input-area">
+                        <div class="input-container">
+                            <!-- 左侧按钮组 -->
+                            <div class="input-buttons-left">
+                                <button id="upload-button" class="input-action-button" title="上传文件">
+                                    <img src="../../../../assets/images/upload_file.png" alt="上传文件">
+                                </button>
+                            </div>
+                            <!-- 输入框 -->
+                            <textarea id="message-input" placeholder="发送“开始审查”将开始自动审查" rows="1"></textarea>
+                            <!-- 右侧按钮组 -->
+                            <div class="input-buttons-right">
+                                <button id="voice-button" class="input-action-button" title="语音输入">
+                                    <img src="../../../../assets/images/mic.png" alt="语音输入">
+                                </button>
+                                <button id="send-button" class="send-button" title="发送消息">
+                                    <img src="../../../../assets/images/send.png" alt="发送" class="send-icon">
+                                    <img src="../../../../assets/images/end.png" alt="停止" class="stop-icon" style="display: none;">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 拖动条 -->
+                <div class="resizer" id="main-resizer"></div> 
+                <!-- 数据视图容器 -->
+                <div class="data-view-container">
+                    <div class="placeholder-content">
+                        <h5>数据视图</h5>
+                    </div>
+                    <!-- 工具调用结果在此处动态渲染 -->
+                </div>
+            </div>
+            <div class="settings-wrapper" id="settings-wrapper" style="display: none;">
+                <iframe id="settings-iframe" style="width: 100%; height: 100%; border: none;" src="about:blank"></iframe>
+            </div>
+        </main>
+    </div>
+    <!-- 隐藏的文件输入框 -->
+    <input type="file" id="file-input" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif,.xlsx,.xls,.csv" multiple style="display: none;">
+    <!-- 文件上传模态框 -->
+    <div id="upload-modal" class="upload-modal">
+        <div class="upload-modal-content">
+            <div class="upload-modal-header">
+                <h4>上传文件</h4>
+                <button class="upload-modal-close">&times;</button>
+            </div>
+            <div class="upload-modal-body">
+                <div class="upload-drop-zone" id="upload-drop-zone">
+                    <div class="upload-drop-content">
+                        <img src="../../../../assets/images/upload_file.png" alt="上传文件" class="upload-icon">
+                        <p>拖拽文件到此处或<span class="upload-link">点击选择文件</span></p>
+                        <p class="upload-hint">支持 PDF、Word、Excel、文本、图片等格式，单个文件最大 50MB</p>
+                    </div>
+                </div>
+                <div class="upload-file-list" id="upload-file-list"></div>
+            </div>
+            <div class="upload-modal-footer">
+                <button id="upload-confirm-btn" class="upload-confirm-btn" disabled>确认上传</button>
+                <button id="upload-cancel-btn" class="upload-cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="../../../../assets/js/marked.min.js"></script>
+    <script src="./js/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ===============================================
+   动画效果 - Animations Styles
+   =============================================== */
+
+/* 基础动画 */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-3px); }
+    60% { transform: translateY(-2px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* 流式输出动画 */
+.streaming-text {
+    position: relative;
+}
+
+.streaming-text::after {
+    content: '▋';
+    animation: blink 1s infinite;
+    color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
+}
+
+/* 运行状态脉冲动画 */
+.pulse-animation {
+    animation: pulse 1.5s infinite;
+}
+
+/* 弹跳动画 */
+.bounce-animation {
+    animation: bounce 1s infinite;
+}
+
+/* 震动动画 */
+.shake-animation {
+    animation: shake 0.5s infinite;
+}
+
+/* 旋转动画 */
+.spin-animation {
+    animation: spin 1s linear infinite;
+}
+
+/* 滑入动画 */
+.slide-in-animation {
+    animation: slideInUp 0.3s ease;
+}
+
+/* 闪烁动画 */
+.blink-animation {
+    animation: blink 1s infinite;
+}
+
+/* 渐变过渡 */
+.fade-transition {
+    transition: opacity 0.3s ease;
+}
+
+/* 变换过渡 */
+.transform-transition {
+    transition: transform 0.3s ease;
+}
+
+/* 颜色过渡 */
+.color-transition {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* 悬停效果 */
+.hover-lift:hover {
+    transform: translateY(-2px);
+    transition: var(--transition-base);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+    transition: var(--transition-base);
+}
+
+/* 点击效果 */
+.click-effect:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}

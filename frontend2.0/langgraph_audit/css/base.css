@@ -1,0 +1,106 @@
+/* ===============================================
+   基础样式 - Base Styles
+   =============================================== */
+
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+/* 基础字体和背景 */
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: var(--bg-color-body);
+    color: var(--text-color-base);
+    line-height: var(--line-height-base);
+    font-size: var(--font-size-base);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 主容器 */
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    background: var(--bg-color-component);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--box-shadow-medium);
+    overflow: hidden;
+}
+
+.plan-panel,
+.execution-panel,
+.execution-content {
+    min-width: 0;
+}
+
+/* 滚动条优化 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-small);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color-base);
+    border-radius: var(--border-radius-small);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color-dark);
+}
+
+/* 选中文本颜色 */
+::selection {
+    background: rgba(235, 20, 0, 0.2);
+    color: inherit;
+}
+
+/* 通用样式 */
+code {
+    background: var(--border-color-light);
+    padding: 2px 6px;
+    border-radius: var(--border-radius-small);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: var(--font-size-small);
+    color: var(--text-color-base);
+}
+
+pre {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-small);
+    overflow-x: auto;
+    font-size: var(--font-size-small);
+    margin: var(--spacing-sm) 0;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+strong {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+}
+
+em {
+    font-style: italic;
+    color: var(--text-color-light);
+}

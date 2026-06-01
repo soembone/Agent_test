@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传数据</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="../../../../assets/css/loadingBar.css">
+</head>
+
+<body>
+    <div class="layui-fluid">
+        <blockquote class="layui-elem-quote" style="margin-top: 15px;">
+            欢迎使用萨南油田AI云清风智能监督模型
+        </blockquote>
+        <div class="layui-card">
+            <div class="layui-card-header"><span
+                    style="font-size: 18px;color: #fff; background-color: #16baaa; padding: 5px 10px; border-radius: 3px;">上传数据</span>
+            </div>
+            <div class="layui-card-body">
+                <div class="layui-collapse">
+                    <!-- 第一个折叠面板 -->
+                    <div class="layui-colla-item">
+                        <div class="layui-colla-title">上传相关文件</div>
+                        <div class="layui-colla-content">
+                            <!-- 规章制度文件上传 -->
+                            <div class=" layui-form-item">
+                                <label class="layui-form-label">补充制度</label>
+                                <div class="layui-upload">
+                                    <button type="button" class="layui-btn layui-btn-sec"
+                                        id="ID-upload-regulation-files"><i
+                                            class="layui-icon layui-icon-upload"></i>选择文件</button>
+                                    <div style="width: 100px; display: inline-block;">
+                                        <button type="button" class="layui-btn layui-btn-pri"
+                                            id="ID-upload-regulation-files-action">开始上传</button>
+                                    </div>
+                                    <div class="layui-upload-list">
+                                        <table class="layui-table">
+                                            <colgroup>
+                                                <col style="min-width: 100px;">
+                                                <col width="150">
+                                                <col width="260">
+                                                <col width="150">
+                                            </colgroup>
+                                            <thead>
+                                                <th>文件名</th>
+                                                <th>大小</th>
+                                                <th>上传进度</th>
+                                                <th>操作</th>
+                                            </thead>
+                                            <tbody id="ID-upload-regulation-files-list"></tbody>
+                                        </table>
+                                        <!-- 已上传的规章制度文件列表 -->
+                                        <table class="layui-hide" id="regulation-uploaded-list"
+                                            lay-filter="regulation-uploaded-list">
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 线条 -->
+                            <hr class="layui-border-cyan" style="margin: 2em 0;">
+                            <!-- 待审数据上传 -->
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">待审数据</label>
+                                <div class="layui-upload">
+                                    <button type="button" class="layui-btn layui-btn-sec"
+                                        id="ID-upload-datasets-files"><i
+                                            class="layui-icon layui-icon-upload"></i>选择文件</button>
+                                    <div style="width: 100px; display: inline-block;">
+                                        <button type="button" class="layui-btn layui-btn-pri"
+                                            id="ID-upload-datasets-files-action">开始上传</button>
+                                    </div>
+                                    <div class="layui-upload-list">
+                                        <table class="layui-table">
+                                            <colgroup>
+                                                <col style="min-width: 100px;">
+                                                <col width="150">
+                                                <col width="260">
+                                                <col width="150">
+                                            </colgroup>
+                                            <thead>
+                                                <th>文件名</th>
+                                                <th>大小</th>
+                                                <th>上传进度</th>
+                                                <th>操作</th>
+                                            </thead>
+                                            <tbody id="ID-upload-datasets-files-list"></tbody>
+                                        </table>
+                                        <!-- 已上传的待审数据文件列表 -->
+                                        <table class="layui-hide" id="datasets-uploaded-list"
+                                            lay-filter="datasets-uploaded-list">
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 规章制度按钮 -->
+                            <script type="text/html" id="regulation_tool">
+                                              <div class="layui-clear-space">
+                                                <a class="layui-btn layui-btn-xs layui-btn-sec" lay-event="preview">预览</a>
+                                                <a class="layui-btn layui-btn-xs" lay-event="preview_result">预览提取结果</a>
+                                                <a class="layui-btn layui-btn-xs layui-btn-pri" lay-event="del">删除</a>
+                                              </div>
+                                            </script>
+                            <!-- 待审数据按钮 -->
+                            <script type="text/html" id="datasets_tool">
+                                              <div class="layui-clear-space">
+                                                <a class="layui-btn layui-btn-xs layui-btn-sec" lay-event="preview">预览</a>
+                                                <a class="layui-btn layui-btn-xs layui-btn-pri" lay-event="del">删除</a>
+                                              </div>
+                                            </script>
+                        </div>
+                    </div>
+                    <!-- 第二个折叠面板 -->
+                    <div class="layui-colla-item">
+                        <div class="layui-colla-title">上传图片资料</div>
+                        <div class="layui-colla-content">
+                            <div class="layui-upload-drag" style="display: block;" id="ID-upload-demo-drag">
+                                <i class="layui-icon layui-icon-upload"></i>
+                                <div>点击上传，或将文件拖拽到此处</div>
+                                <div class="layui-hide" id="ID-upload-demo-preview">
+                                    <hr> <img src="" alt="上传成功后渲染" style="max-width: 100%">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 第三个折叠面板 -->
+                    <div class="layui-colla-item">
+                        <div class="layui-colla-title">获取生产数据</div>
+                        <div class="layui-colla-content">
+                            <div class="layui-btn-container">
+                                <button type="button" class="layui-btn">A2系统</button>
+                                <button type="button" class="layui-btn layui-bg-blue" id="a5">A5系统</button>
+                                <button type="button" class="layui-btn layui-bg-red"><i
+                                        class="layui-icon layui-icon-password"></i>合同管理系统</button>
+                                <button type="button" class="layui-btn layui-bg-orange"><i
+                                        class="layui-icon layui-icon-password"></i>财务平台</button>
+                                <button type="button" class="layui-btn layui-bg-purple"><i
+                                        class="layui-icon layui-icon-password"></i>爱企查</button>
+                                <button type="button" class="layui-btn"><i
+                                        class="layui-icon layui-icon-password"></i>企查查</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script type="module" src="./upload.js"></script>
+</body>
+
+</html>

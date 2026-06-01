@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../../../assets/layui/css/layui.css">
+    <link rel="stylesheet" href="./guide.css">
+    <link rel="stylesheet" href="../../../../assets/css/LoadingBar.css">
+</head>
+
+<body>
+    <div class="main-content">
+        <div class="layui-fluid">
+            <blockquote class="layui-elem-quote" style="margin-top: 15px;">
+                欢迎使用萨南油田AI云清风智能监督模型
+            </blockquote>
+
+            <div class="layui-card">
+                <div class="layui-card-header"><span
+                        style="font-size: 18px;color: #fff; background-color: #16baaa; padding: 5px 10px; border-radius: 3px;">工作向导</span>
+                </div>
+                <div class="layui-card-body">
+                    <form class="layui-form">
+                        <!-- index:0表示默认选中第几个标签 -->
+                        <div id="tabs" class="layui-tabs layui-tabs-card" lay-options="{index:0}">
+                            <ul class="layui-tabs-header">>
+                                <li>第一步</li>
+                                <li>第二步</li>
+                                <li>第三步</li>
+                                <li>第四步</li>
+                                <li>第五步</li>
+                                <li>第六步</li>
+                            </ul>
+                            <div class="layui-tabs-body">
+                                <!-- 第一页 -->
+                                <div class="layui-tabs-item">
+                                    <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                            <label>请您建立要开展的监督项目名称</label>
+                                        </div>
+                                        <div class="layui-input-block" style="width: 440px;">
+                                            <input type="text" id="project_name" name="project_name" autocomplete="off"
+                                                class="layui-input">
+                                        </div>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                            <label>监督项目发生时间</label>
+                                        </div>
+                                        <div class="layui-input-block">
+                                            <div class="layui-inline">
+                                                <div class="layui-input-inline layui-input-wrap">
+                                                    <div class="layui-input-prefix">
+                                                        <i class="layui-icon layui-icon-date"></i>
+                                                    </div>
+                                                    <input type="text" name="date_start" id="date_start"
+                                                        lay-verify="date" placeholder="yyyy-MM-dd" autocomplete="off"
+                                                        class="layui-input">
+                                                </div>
+                                            </div>
+                                            <span style="margin-right: 20px;">至</span>
+                                            <div class="layui-inline">
+                                                <div class="layui-input-inline layui-input-wrap">
+                                                    <div class="layui-input-prefix">
+                                                        <i class="layui-icon layui-icon-date"></i>
+                                                    </div>
+                                                    <input type="text" name="date_end" id="date_end" lay-verify="date"
+                                                        placeholder="yyyy-MM-dd" autocomplete="off" class="layui-input">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 第二页 -->
+                                <div class="layui-tabs-item">
+                                    <div class="layui-input-block">
+                                        <label>请选择您要监督的项目条件</label>
+                                    </div>
+                                    <div class="layui-input-block">
+                                        <label>物资大类：</label>
+                                    </div>
+                                    <div class="layui-input-block">
+                                        <div class="layui-form-item">
+                                            <div class="layui-row layui-col-space8">
+                                                <!-- 12大类 石油专用化工产品 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="石油专用化工产品"
+                                                        data-category="12" lay-skin="none" lay-filter="goods">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/石油专用化工产品.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">石油专用化工产品</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：12
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 22大类 石油专用设备 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="石油专用设备"
+                                                        data-category="22" lay-skin="none" lay-filter="goods">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/石油专用设备.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">石油专用设备</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：22
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 33大类 电工元器件 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="电工元器件" 
+                                                        data-category="33" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/电工元器件.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">电工元器件</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：33
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 37大类 石油专用仪器、仪表 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="石油专用仪器、仪表"
+                                                        data-category="37" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/石油专用仪器、仪表.png"
+                                                                style="width:40px;height:40px;margin: -3px 0">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">石油专用仪器<br>、仪表</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：37
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 38大类 通用仪器、仪表 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="通用仪器、仪表"
+                                                        data-category="38" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/通用仪器、仪表.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">通用仪器、仪表</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：38
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 47大类 石油专用工具 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="石油专用工具"
+                                                        data-category="47" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/石油专用工具.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">石油专用工具</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：47
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 51大类 工矿配件 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="工矿配件" 
+                                                        data-category="51" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/工矿配件.png"
+                                                                style="width:30px;height:30px">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">工矿配件</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                物资大类：51
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 其它 -->
+                                                <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                    <input type="checkbox" name="goods[]" value="其它" 
+                                                        data-category="99" lay-skin="none">
+                                                    <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                        style="height: 100px">
+                                                        <div class="lay-skin-checkcard-avatar">
+                                                            <img src="../../../../assets/images/icon/其它.png"
+                                                                style="width:43px;height:43px;margin: -10px 0;">
+                                                        </div>
+                                                        <div class="lay-skin-checkcard-detail">
+                                                            <div class="lay-skin-checkcard-header">其它</div>
+                                                            <div
+                                                                class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                                --
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 第三页 -->
+                                <div class="layui-tabs-item">
+                                    <div class="layui-input-block">
+                                        <label>请选择您要监督的招标采购来源</label>
+                                    </div>
+                                    <div class="layui-input-block">
+                                        <div class="layui-form-item">
+                                            <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                <input type="checkbox" name="source[]" value="内部企业采购" lay-skin="none">
+                                                <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                    style="height: 100px">
+                                                    <div class="lay-skin-checkcard-avatar">
+                                                        <img src="../../../../assets/images/icon/内部企业采购.png"
+                                                            style="width:30px;height:30px">
+                                                    </div>
+                                                    <div class="lay-skin-checkcard-detail">
+                                                        <div class="lay-skin-checkcard-header">内部企业采购</div>
+                                                        <div
+                                                            class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                            采购来源
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="layui-col-xs12 layui-col-sm6 layui-col-md3">
+                                                <input type="checkbox" name="source[]" value="外部企业采购" lay-skin="none">
+                                                <div lay-checkbox class="lay-skin-checkcard lay-check-dot"
+                                                    style="height: 100px">
+                                                    <div class="lay-skin-checkcard-avatar">
+                                                        <img src="../../../../assets/images/icon/外部企业采购.png"
+                                                            style="width:30px;height:30px">
+                                                    </div>
+                                                    <div class="lay-skin-checkcard-detail">
+                                                        <div class="lay-skin-checkcard-header">外部企业采购</div>
+                                                        <div
+                                                            class="lay-skin-checkcard-description lay-ellipsis-multi-line">
+                                                            采购来源
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 第四页 -->
+                                <div class="layui-tabs-item">
+                                    <div class="layui-input-block">
+                                        <label>请输入您需要补充的监督条件</label>
+                                    </div>
+                                    <div id="inputContainer" class="layui-input-block" style="width: 440px;">
+                                        <div class="layui-form-item input-row">
+                                            <input type="text" name="condition[]" autocomplete="off"
+                                                class="layui-input">
+                                        </div>
+                                    </div>
+                                    <!-- 动态增删行按钮 -->
+                                    <div class="layui-input-block">
+                                        <button type="button" class="layui-btn layui-btn-sm" id="addRow">
+                                            <i class="layui-icon layui-icon-addition"></i>
+                                        </button>
+                                        <button type="button" class="layui-btn layui-btn-sm" id="removeRow">
+                                            <i class="layui-icon layui-icon-subtraction"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- 第五页 -->
+                                <div class="layui-tabs-item guide-step5">
+                                    <!-- 已选择文档列表 -->
+                                    <div class="layui-row" style="margin-bottom: 20px;">
+                                        <div class="layui-card">
+                                            <div class="layui-card-header">
+                                                <span style="font-size: 16px; color: #ffffff;">已选择参考制度</span>
+                                                <span class="layui-badge layui-bg-blue" id="selected-count">0</span>
+                                            </div>
+                                            <div class="layui-card-body" style="padding: 10px;">
+                                                <div style="margin-bottom: 10px;">
+                                                    <button type="button" class="layui-btn layui-btn-sm layui-btn-danger" id="batch-remove-btn">
+                                                        <i class="layui-icon layui-icon-delete"></i> 移除选中
+                                                    </button>
+                                                    <button type="button" class="layui-btn layui-btn-sm layui-btn-warm" id="clear-all-btn">
+                                                        <i class="layui-icon layui-icon-close"></i> 清空全部
+                                                    </button>
+                                                </div>
+                                                <table class="layui-hide" id="table_selected" lay-filter="table_selected_filter">
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 语义搜索表格 -->
+                                    <div class="layui-row">
+                                        <div class="layui-card">
+                                            <div class="layui-card-header">
+                                                <span style="font-size: 16px; color: #ffffff;">知识库语义相似度搜索</span>
+                                                <div style="float: right;">
+                                                    <input type="text" id="search-input" placeholder="输入关键词进行语义搜索" 
+                                                           class="layui-input" style="width: 200px; display: inline-block;">
+                                                    <button type="button" class="layui-btn layui-btn-sm" id="search-btn">搜索</button>
+                                                    <button type="button" class="layui-btn layui-btn-sm layui-btn-primary" id="clear-search-btn">清空</button>
+                                                </div>
+                                            </div>
+                                            <div class="layui-card-body" style="padding: 10px;">
+                                                <div style="margin-bottom: 10px;">
+                                                    <button type="button" class="layui-btn layui-btn-sm" id="add-selected-btn">
+                                                        <i class="layui-icon layui-icon-addition"></i> 添加选中文档
+                                                    </button>
+                                                </div>
+                                                <table class="layui-hide" id="table_guide" lay-filter="table_guide_filter">
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- 第六页 -->
+                                <div class="layui-tabs-item">
+                                    <script type="text/html" id="tpl-guide-summary">
+                                      <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                          <p>监督项目：<strong>[{{ d.project_name }}]</strong></p>
+                                          <hr>
+                                          <p>时间范围：<strong>[{{ d.date_start }}]</strong>至<strong>[{{ d.date_end }}]</strong></p>
+                                          <hr>
+                                          <p>监督项目符合条件：</p>
+                                          <ul>
+                                            <li>物资大类：<strong>[{{# if(d.goods && d.goods.length > 0) { }}{{# layui.each(d.goods, function(index, item){ }}{{# if(index > 0) { }}、{{# } }}{{ item.category }}大类-{{ item.name }}{{# }); }}{{# } else { }}未选择{{# } }}]</strong></li>
+                                            <li>采购来源：<strong>[{{# if(d.source && d.source.length > 0) { }}{{ d.source.join('、') }}{{# } else { }}未选择{{# } }}]</strong></li>
+                                          </ul>
+                                          <hr>
+                                          <p>主要参考制度：</p>
+                                          <ul>
+                                            {{# if(d.selected_rules && d.selected_rules.length > 0) { }}
+                                              {{# layui.each(d.selected_rules, function(index, item){ }}
+                                                <li>制度{{ index+1 }}：<strong>[{{ item }}]</strong></li>
+                                              {{# }); }}
+                                            {{# } else { }}
+                                              <li><strong>[未选择参考制度]</strong></li>
+                                            {{# } }}
+                                          </ul>
+                                          <hr>
+                                          <p>补充信息：</p>
+                                          <ul>
+                                            {{# if(d.condition && d.condition.length > 0) { }}
+                                              {{# layui.each(d.condition, function(index, item){ }}
+                                                <li>条件{{ index+1 }}：<strong>[{{ item }}]</strong></li>
+                                              {{# }); }}
+                                            {{# } else { }}
+                                              <li><strong>[无补充条件]</strong></li>
+                                            {{# } }}
+                                          </ul>
+                                          <hr>
+                                          <p>确认信息无误后点击完成结束向导</p>
+                                        </div>
+                                      </div>
+                                    </script>
+                                    <div id="guide-summary"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 两个按钮 -->
+                        <div class="btn-container">
+                            <button type="reset" class="layui-btn layui-btn-primary" id="reset">重置</button>
+                            <button type="button" class="layui-btn" id="previous">上一步</button>
+                            <button type="button" class="layui-btn" id="next">下一步</button>
+                            <button type="button" class="layui-btn" id="submit" lay-submit
+                                lay-filter="submit">完成</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 表格上的按钮 -->
+    <script type="text/html" id="table_btn_guide">
+      <div class="layui-clear-space">
+        <a class="layui-btn layui-btn-xs" lay-event="preview">预览</a>
+      </div>
+    </script>
+
+    <!-- 已选择文档表格的操作按钮 -->
+    <script type="text/html" id="table_btn_selected">
+      <div class="layui-clear-space">
+        <a class="layui-btn layui-btn-xs" lay-event="preview">预览</a>
+        <a class="layui-btn layui-btn-xs layui-btn-danger" lay-event="remove">移除</a>
+      </div>
+    </script>
+
+    <script src="../../../../assets/layui/layui.js"></script>
+    <script type="module" src="./guide.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,650 @@
+/* ===============================================
+   消息样式 - Messages Styles (统一版本)
+   =============================================== */
+
+/* 防止滚动抖动的全局优化 */
+.workflow-message, .ai-message-wrapper, .tool-call-result, .tool-call-error {
+    /* 使用 transform 替代 margin 变化，避免layout重排 */
+    will-change: transform;
+    /* 启用硬件加速 */
+    transform: translateZ(0);
+    /* 优化回流重绘 */
+    contain: layout style paint;
+}
+
+/* 流式内容容器优化 */
+.ai-content-streaming .ai-content-text {
+    /* 预分配空间，减少动态高度变化 */
+    min-height: 1.5em;
+    /* 优化文本渲染 */
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    /* 避免不必要的重排 */
+    contain: layout style;
+}
+
+/* AI消息样式 */
+.ai-message-wrapper {
+    margin: var(--spacing-md) 0;
+}
+
+.ai-message-content {
+    background: var(--bg-color-component);
+    border: var(--border-width-base) solid var(--border-color-light);
+    border-radius: var(--border-radius-large);
+    padding: var(--spacing-md);
+    margin-left: 0;
+    box-shadow: var(--box-shadow-small);
+}
+
+.ai-message-content h3 {
+    color: var(--text-color-base);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+}
+
+.ai-message-content p {
+    color: var(--text-color-light);
+    line-height: var(--line-height-base);
+    margin-bottom: var(--spacing-md);
+}
+
+.ai-message-content ul, .ai-message-content ol {
+    color: var(--text-color-light);
+    margin-left: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.ai-message-content li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.ai-message-content code {
+    background: var(--border-color-light);
+    padding: 2px 6px;
+    border-radius: var(--border-radius-small);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+    color: var(--text-color-base);
+}
+
+.ai-message-content pre {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-small);
+    overflow-x: auto;
+    font-size: var(--font-size-small);
+    margin: var(--spacing-sm) 0;
+}
+
+.ai-message-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* 工具调用结果样式 */
+.tool-call-result {
+    background: var(--bg-color-component);
+    border: var(--border-width-base) solid var(--border-color-light);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+    border-left: 4px solid var(--color-info);
+}
+
+.tool-call-result h4 {
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+}
+
+.tool-call-error {
+    background: rgba(235, 20, 0, 0.1);
+    border: var(--border-width-base) solid var(--primary-color);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+    border-left: 4px solid var(--primary-color);
+}
+
+.tool-call-error h4 {
+    color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+}
+
+/* 工作流消息样式 */
+.workflow-message {
+    margin-bottom: var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    border: var(--border-width-base) solid var(--border-color-light);
+    background: var(--bg-color-component);
+}
+
+.workflow-message .message-content {
+    padding: var(--spacing-md);
+}
+
+/* 系统消息 */
+.workflow-message.system {
+    border-left: 4px solid var(--color-info);
+    background: rgba(23, 162, 184, 0.05);
+}
+
+.workflow-message.system.warning {
+    border-left-color: var(--accent-color);
+    background: rgba(245, 165, 0, 0.05);
+}
+
+.workflow-message.system.error {
+    border-left-color: var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+}
+
+.workflow-message.system.success {
+    border-left-color: var(--color-success);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+/* 步骤消息 */
+.workflow-message.step {
+    border-left: 4px solid var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+}
+
+.workflow-message.step .message-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.workflow-message.step .step-title {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+    flex-grow: 1;
+}
+
+.workflow-message.step .step-description {
+    color: var(--text-color-light);
+    font-size: var(--font-size-small);
+    margin-top: var(--spacing-xs);
+}
+
+.workflow-message.step .step-progress {
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-medium);
+    height: 4px;
+    margin-top: var(--spacing-sm);
+    overflow: hidden;
+}
+
+/* AI思考消息 */
+.workflow-message.ai-thinking {
+    border-left: 4px solid var(--accent-color);
+    background: rgba(245, 165, 0, 0.05);
+}
+
+.ai-thinking-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-color-light);
+    font-style: italic;
+}
+
+@keyframes thinking {
+    0%, 20% { opacity: 1; }
+    50% { opacity: 0.5; }
+    80%, 100% { opacity: 1; }
+}
+
+/* AI内容消息 */
+.workflow-message.ai-content {
+    border-left: 4px solid var(--color-success);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.workflow-message.ai-content .message-content {
+    line-height: var(--line-height-base);
+}
+
+.workflow-message.ai-content.streaming .message-content {
+    position: relative;
+}
+
+.workflow-message.ai-content .ai-content-streaming {
+    position: relative;
+}
+
+/* 流式指示器样式 */
+.workflow-message.ai-content .streaming-indicator {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: bold;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 流式内容的打字机效果 */
+.ai-content-streaming .ai-content-text {
+    position: relative;
+}
+
+.ai-content-streaming .ai-content-text::after {
+    content: '▍';
+    color: var(--primary-color);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+.ai-content-completed .ai-content-text::after {
+    display: none;
+}
+
+/* 改进流式内容的过渡效果 */
+.ai-content-text {
+    color: var(--text-color-base);
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* 流式输出时的平滑效果 */
+.ai-content-streaming .ai-content-text {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* 工具调用消息 */
+.workflow-message.tool-call {
+    border-left: 4px solid var(--accent-color);
+    background: rgba(245, 165, 0, 0.05);
+}
+
+.workflow-message.tool-call .message-content {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+}
+
+.workflow-message.tool-call .tool-call-description {
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.workflow-message.tool-call .tool-arguments {
+    color: var(--text-color-light);
+}
+
+.workflow-message.tool-call .tool-arguments summary {
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    background: var(--border-color-light);
+    border-radius: var(--border-radius-small);
+    margin-bottom: var(--spacing-xs);
+}
+
+.workflow-message.tool-call .tool-arguments pre {
+    background: #f8f9fa;
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-small);
+    overflow-x: auto;
+}
+
+/* 工具结果消息 */
+.workflow-message.tool-result {
+    border-left: 4px solid var(--color-info);
+    background: rgba(23, 162, 184, 0.05);
+}
+
+.workflow-message.tool-result.error {
+    border-left-color: var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+}
+
+.workflow-message.tool-result .message-content {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+}
+
+.workflow-message.tool-result .tool-result-header {
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.workflow-message.tool-result .tool-result-content {
+    color: var(--text-color-light);
+    max-height: 600px; /* 增加最大高度以显示更多内容 */
+    overflow-y: auto;
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-small);
+    border: var(--border-width-base) solid var(--border-color-light);
+}
+
+/* 工具结果中的Markdown内容样式 */
+.workflow-message.tool-result .tool-result-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--spacing-sm) 0;
+    border: var(--border-width-base) solid var(--border-color-base);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    background: white;
+    font-size: var(--font-size-small); /* 稍微小一点的字体以适应更多内容 */
+}
+
+.workflow-message.tool-result .tool-result-content table th,
+.workflow-message.tool-result .tool-result-content table td {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    text-align: left;
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+    color: var(--text-color-base);
+    word-wrap: break-word; /* 允许长文本换行 */
+    max-width: 200px; /* 限制单元格最大宽度，避免表格过宽 */
+}
+
+.workflow-message.tool-result .tool-result-content table th {
+    background: var(--border-color-light);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-small);
+    position: sticky; /* 表头固定，便于查看长表格 */
+    top: 0;
+    z-index: 10;
+}
+
+.workflow-message.tool-result .tool-result-content table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.workflow-message.tool-result .tool-result-content table tr:hover {
+    background: var(--bg-color-hover);
+}
+
+/* 为长表格添加水平滚动 */
+.workflow-message.tool-result .tool-result-content {
+    overflow-x: auto;
+}
+
+/* 工具结果中的其他Markdown元素 */
+.workflow-message.tool-result .tool-result-content h1,
+.workflow-message.tool-result .tool-result-content h2,
+.workflow-message.tool-result .tool-result-content h3,
+.workflow-message.tool-result .tool-result-content h4,
+.workflow-message.tool-result .tool-result-content h5,
+.workflow-message.tool-result .tool-result-content h6 {
+    color: var(--text-color-base);
+    margin: var(--spacing-sm) 0;
+}
+
+.workflow-message.tool-result .tool-result-content p {
+    margin: var(--spacing-xs) 0;
+    color: var(--text-color-base);
+}
+
+.workflow-message.tool-result .tool-result-content ul,
+.workflow-message.tool-result .tool-result-content ol {
+    margin: var(--spacing-xs) 0;
+    padding-left: var(--spacing-md);
+    color: var(--text-color-base);
+}
+
+.workflow-message.tool-result .tool-result-content li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.workflow-message.tool-result .tool-result-content code {
+    background: rgba(0,0,0,0.1);
+    padding: 2px 4px;
+    border-radius: var(--border-radius-small);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+    color: var(--primary-color);
+}
+
+.workflow-message.tool-result .tool-result-content pre {
+    background: #f8f9fa;
+    border: var(--border-width-base) solid var(--border-color-base);
+    border-radius: var(--border-radius-small);
+    padding: var(--spacing-sm);
+    margin: var(--spacing-sm) 0;
+    overflow-x: auto;
+}
+
+.workflow-message.tool-result.error .tool-result-content {
+    color: var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+    border-color: rgba(235, 20, 0, 0.2);
+    white-space: pre-wrap; /* 错误信息保持预格式化 */
+}
+
+/* 错误消息 */
+.workflow-message.error {
+    border-left: 4px solid var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+}
+
+.workflow-message.error .message-content {
+    color: var(--primary-color);
+}
+
+.workflow-message.error .error-content {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+    background: rgba(235, 20, 0, 0.1);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-small);
+    margin-top: var(--spacing-sm);
+}
+
+/* AI内容流式渲染样式 */
+.ai-content-streaming .message-content {
+    position: relative;
+}
+
+.ai-content-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+}
+
+.ai-content-body {
+    line-height: var(--line-height-base);
+}
+
+.ai-content-text {
+    color: var(--text-color-base);
+}
+
+/* 流式内容的打字机效果 */
+.ai-content-streaming .ai-content-text {
+    position: relative;
+}
+
+.ai-content-streaming .ai-content-text::after {
+    content: '▍';
+    color: var(--primary-color);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+.ai-content-completed .ai-content-text::after {
+    display: none;
+}
+
+/* 标题样式 */
+.ai-content-text h1, .ai-content-text h2, .ai-content-text h3 {
+    color: var(--text-color-base);
+    font-weight: var(--font-weight-bold);
+    margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+}
+
+.ai-content-text h1 { font-size: var(--font-size-h1); }
+.ai-content-text h2 { font-size: var(--font-size-h2); }
+.ai-content-text h3 { font-size: var(--font-size-h3); }
+.ai-content-text h4 { font-size: var(--font-size-h4); }
+.ai-content-text h5 { font-size: var(--font-size-h5); }
+.ai-content-text h6 { font-size: var(--font-size-base); font-weight: var(--font-weight-bold); }
+
+.ai-content-text p {
+    margin: var(--spacing-sm) 0;
+    line-height: var(--line-height-base);
+}
+
+.ai-content-text p:first-child {
+    margin-top: 0;
+}
+
+.ai-content-text p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-content-text ul, .ai-content-text ol {
+    margin: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+}
+
+/* 列表样式 */
+.ai-content-text ul ul,
+.ai-content-text ol ol,
+.ai-content-text ul ol,
+.ai-content-text ol ul {
+    margin: var(--spacing-xs) 0;
+}
+
+.ai-content-text li {
+    margin-bottom: var(--spacing-xs);
+    line-height: var(--line-height-base);
+}
+
+.ai-content-text li p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* 代码样式 */
+.ai-content-text code {
+    background: var(--border-color-light);
+    color: var(--primary-color);
+    padding: 2px 6px;
+    border-radius: var(--border-radius-small);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: var(--font-size-small);
+}
+
+.ai-content-text pre {
+    background: #f8f9fa;
+    border: var(--border-width-base) solid var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+    overflow-x: auto;
+    position: relative;
+    box-shadow: var(--box-shadow-small);
+    line-height: 1.4;
+}
+
+.ai-content-text pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: var(--font-size-small);
+}
+
+/* 表格样式 */
+.ai-content-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--spacing-md) 0;
+    border: var(--border-width-base) solid var(--border-color-base);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+}
+
+.ai-content-text table th,
+.ai-content-text table td {
+    padding: var(--spacing-sm);
+    text-align: left;
+    border-bottom: var(--border-width-base) solid var(--border-color-light);
+}
+
+.ai-content-text table th {
+    background: var(--border-color-light);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-base);
+}
+
+.ai-content-text table tr:hover {
+    background: var(--bg-color-hover);
+}
+
+/* 链接样式 */
+.ai-content-text a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.ai-content-text a:hover {
+    color: var(--link-hover-color);
+    text-decoration: underline;
+}
+
+/* 分隔线样式 */
+.ai-content-text hr {
+    border: none;
+    height: 1px;
+    background: var(--border-color-base);
+    margin: var(--spacing-lg) 0;
+}
+
+/* 引用块样式 */
+.ai-content-text blockquote {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-md);
+    border-left: 4px solid var(--primary-color);
+    background: rgba(235, 20, 0, 0.05);
+    border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0;
+    font-style: italic;
+    color: var(--text-color-light);
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .workflow-message .message-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .ai-message-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .step-detail-container {
+        padding: var(--spacing-sm);
+        margin: var(--spacing-sm) 0;
+    }
+}
